@@ -1,0 +1,136 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Create Coding Assessment | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/assessment.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="content-form-page">
+    <div class="container">
+
+        <div class="content-form-heading">
+            <span class="eyebrow">CODING ASSESSMENT</span>
+            <h1>Create a Coding Challenge</h1>
+            <p>Prepare programming problems for students to solve.</p>
+        </div>
+
+        <div class="content-form-card">
+
+            <div class="selected-course-banner">
+                <i class="fa-solid fa-code"></i>
+                <div>
+                    <small>Selected Course</small>
+                    <strong>{{ course.title }}</strong>
+                </div>
+            </div>
+
+            <form method="POST" id="codingAssessmentForm">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="title">Assessment Title *</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="Example: Basic Programming Challenge"
+                               required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="problem_statement">Problem Statement *</label>
+                        <textarea id="problem_statement" name="problem_statement"
+                                  rows="7"
+                                  placeholder="Describe the programming problem..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input_description">Input Description</label>
+                        <textarea id="input_description" name="input_description"
+                                  rows="4"
+                                  placeholder="Describe the input format..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="output_description">Output Description</label>
+                        <textarea id="output_description" name="output_description"
+                                  rows="4"
+                                  placeholder="Describe the expected output..."></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="test_cases">Test Cases (JSON) *</label>
+                        <textarea id="test_cases" name="test_cases"
+                                  rows="7"
+                                  placeholder='[{"input":"2 3","expected_output":"5"}]'
+                                  required></textarea>
+                        <small>Use a valid JSON array. Keep private test cases on the server when appropriate.</small>
+                    </div>
+
+                </div>
+
+                <div class="form-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Student submissions will be evaluated through a secure code-judging service.
+                </div>
+
+                <div id="jsonError" class="json-error" hidden>
+                    Please enter valid JSON for the test cases.
+                </div>
+
+                <div class="form-button-row">
+                    <a href="{% url 'course_management' %}" class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Assessment <i class="fa-solid fa-code"></i>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("codingAssessmentForm");
+    const testCases = document.getElementById("test_cases");
+    const error = document.getElementById("jsonError");
+
+    if (!form || !testCases) return;
+
+    form.addEventListener("submit", function(event) {
+
+        try {
+            const parsed = JSON.parse(testCases.value);
+
+            if (!Array.isArray(parsed)) {
+                throw new Error("Expected an array");
+            }
+
+            error.hidden = true;
+
+        } catch (e) {
+            event.preventDefault();
+            error.hidden = false;
+            testCases.focus();
+        }
+
+    });
+
+});
+</script>
+{% endblock %}

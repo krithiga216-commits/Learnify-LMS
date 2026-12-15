@@ -1,0 +1,88 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Create Course | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="content-form-page">
+    <div class="container">
+
+        <div class="content-form-heading">
+            <span class="eyebrow">FACULTY WORKSPACE</span>
+            <h1>Create a New Course</h1>
+            <p>Share your knowledge and create a learning experience for students.</p>
+        </div>
+
+        <div class="content-form-card">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="title">Course Title *</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="Example: Python Programming"
+                               maxlength="200" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <input type="text" id="category" name="category"
+                               placeholder="Example: Programming" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thumbnail">Course Thumbnail</label>
+                        <input type="file" id="thumbnail" name="thumbnail"
+                               accept="image/png,image/jpeg,image/webp">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="short_description">Short Description *</label>
+                        <textarea id="short_description" name="short_description"
+                                  rows="3" maxlength="300"
+                                  placeholder="Write a short course introduction..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Full Course Description *</label>
+                        <textarea id="description" name="description"
+                                  rows="7"
+                                  placeholder="Explain what students will learn..."
+                                  required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    All LEARNIFY courses are free for students.
+                </div>
+
+                <div class="form-button-row">
+                    <a href="{% url 'course_management' %}" class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Course <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

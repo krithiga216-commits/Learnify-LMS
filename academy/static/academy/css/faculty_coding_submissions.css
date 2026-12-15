@@ -1,0 +1,376 @@
+
+.faculty-submissions-page {
+    width: min(1180px, 92%);
+    margin: 45px auto 70px;
+    color: #20213a;
+    font-family: "DM Sans", sans-serif;
+}
+
+.fcs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.fcs-eyebrow {
+    color: #7955df;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.fcs-header h1 {
+    margin: 10px 0;
+    color: #17182f;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+}
+
+.fcs-header p {
+    margin: 0;
+    color: #777990;
+    font-size: 15px;
+}
+
+.fcs-back-btn {
+    padding: 12px 19px;
+    border: 1px solid #e4def5;
+    border-radius: 12px;
+    background: #fff;
+    color: #6244c4;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.fcs-back-btn:hover {
+    background: #f3efff;
+    transform: translateY(-2px);
+}
+
+.fcs-summary {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.fcs-summary-card {
+    min-width: 210px;
+    padding: 20px 24px;
+    border: 1px solid #eae7f3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(34, 26, 76, 0.04);
+}
+
+.fcs-summary-card span {
+    display: block;
+    margin-bottom: 8px;
+    color: #85859a;
+    font-size: 13px;
+}
+
+.fcs-summary-card strong {
+    color: #6948d2;
+    font-family: "Outfit", sans-serif;
+    font-size: 30px;
+}
+
+.fcs-submission-list {
+    display: grid;
+    gap: 25px;
+}
+
+.fcs-card {
+    padding: 27px;
+    overflow: hidden;
+    border: 1px solid #e9e6f2;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(35, 27, 78, 0.05);
+}
+
+.fcs-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #efedf5;
+}
+
+.fcs-course-name {
+    color: #7656d8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.fcs-card-header h2 {
+    margin: 8px 0;
+    color: #20213a;
+    font-family: "Outfit", sans-serif;
+    font-size: 22px;
+}
+
+.fcs-student {
+    margin: 0;
+    color: #777990;
+    font-size: 14px;
+}
+
+.fcs-status {
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff5dc;
+    color: #a66b00;
+}
+
+.status-accepted {
+    background: #e6f8ef;
+    color: #16834c;
+}
+
+.status-rejected {
+    background: #fff0f0;
+    color: #c33c48;
+}
+
+.status-error {
+    background: #f0edff;
+    color: #6a4bc6;
+}
+
+.fcs-submission-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 22px 0;
+}
+
+.fcs-submission-info div {
+    padding: 14px;
+    border-radius: 12px;
+    background: #f8f7fc;
+}
+
+.fcs-submission-info span {
+    display: block;
+    margin-bottom: 7px;
+    color: #88889b;
+    font-size: 12px;
+}
+
+.fcs-submission-info strong {
+    color: #30304a;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.fcs-code-section {
+    margin-top: 5px;
+}
+
+.fcs-code-section h3,
+.fcs-previous-feedback h3,
+.fcs-evaluation h3 {
+    margin: 0 0 15px;
+    color: #25253f;
+    font-family: "Outfit", sans-serif;
+    font-size: 18px;
+}
+
+.fcs-code-section pre {
+    max-height: 380px;
+    margin: 0;
+    padding: 20px;
+    overflow: auto;
+    border: 1px solid #282747;
+    border-radius: 13px;
+    background: #17182f;
+    color: #d8d9f4;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.fcs-previous-feedback {
+    margin-top: 22px;
+    padding: 19px;
+    border: 1px solid #e8e2fb;
+    border-radius: 13px;
+    background: #f8f6ff;
+}
+
+.fcs-previous-feedback p {
+    margin: 8px 0;
+    color: #686981;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.fcs-evaluation {
+    margin-top: 25px;
+    padding-top: 23px;
+    border-top: 1px solid #efedf5;
+}
+
+.fcs-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.fcs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.fcs-field label {
+    color: #383850;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fcs-field input,
+.fcs-field select,
+.fcs-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    outline: none;
+    border: 1px solid #e3e0ed;
+    border-radius: 10px;
+    background: #fcfbff;
+    color: #292941;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fcs-field input:focus,
+.fcs-field select:focus,
+.fcs-field textarea:focus {
+    border-color: #8060e4;
+    box-shadow: 0 0 0 3px rgba(128, 96, 228, 0.12);
+}
+
+.fcs-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.fcs-field small {
+    color: #89899c;
+    font-size: 12px;
+}
+
+.fcs-submit-btn {
+    padding: 13px 23px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #7651df, #5546c7);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(105, 75, 208, 0.2);
+    transition: 0.2s ease;
+}
+
+.fcs-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(105, 75, 208, 0.28);
+}
+
+.fcs-empty-state {
+    padding: 65px 20px;
+    border: 1px dashed #dcd6ed;
+    border-radius: 18px;
+    background: #fff;
+    text-align: center;
+}
+
+.fcs-empty-icon {
+    display: inline-flex;
+    width: 58px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: #f0ebff;
+    color: #7655d9;
+    font-size: 28px;
+}
+
+.fcs-empty-state h2 {
+    margin: 17px 0 8px;
+    color: #24243e;
+    font-family: "Outfit", sans-serif;
+}
+
+.fcs-empty-state p {
+    margin: 0;
+    color: #85859a;
+    font-size: 14px;
+}
+
+@media (max-width: 760px) {
+    .faculty-submissions-page {
+        margin-top: 28px;
+    }
+
+    .fcs-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fcs-card {
+        padding: 19px;
+    }
+
+    .fcs-card-header {
+        flex-direction: column;
+    }
+
+    .fcs-submission-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fcs-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .fcs-submit-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .fcs-submission-info {
+        grid-template-columns: 1fr;
+    }
+
+    .fcs-summary-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

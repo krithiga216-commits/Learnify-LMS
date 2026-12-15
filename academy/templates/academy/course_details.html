@@ -1,0 +1,433 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}{{ course.title }} | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/course_details.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="course-details-page">
+
+    <!-- HERO -->
+    <section class="cd-hero">
+        <div class="cd-hero-orb cd-orb-one"></div>
+        <div class="cd-hero-orb cd-orb-two"></div>
+
+        <div class="cd-container cd-hero-grid">
+
+            <div class="cd-hero-copy">
+                <a href="{% url 'courses' %}" class="cd-back-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to courses
+                </a>
+
+                <span class="cd-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    YOUR NEXT LEARNING ADVENTURE
+                </span>
+
+                <span class="cd-category">{{ course.category|default:"LEARNING COURSE" }}</span>
+
+                <h1>{{ course.title }}</h1>
+
+                <p class="cd-hero-description">
+                    {{ course.short_description|default:course.description|default:"Explore this course and develop practical skills with LEARNIFY." }}
+                </p>
+
+                <div class="cd-course-meta">
+                    <span>
+                        <i class="fa-solid fa-book-open"></i>
+                        {{ lessons|length }} Lessons
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-file-pdf"></i>
+                        {{ materials|length }} Study Materials
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-infinity"></i>
+                        Learn at your pace
+                    </span>
+                </div>
+
+                <div class="cd-hero-actions">
+                    {% if user.is_authenticated and is_enrolled %}
+                        <a href="{% url 'course_learning' course.slug %}" class="cd-button cd-button-primary">
+                            Continue Learning
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    {% elif user.is_authenticated %}
+                        <form method="post" action="{% url 'enroll_course' course.slug %}">
+                            {% csrf_token %}
+                            <button type="submit" class="cd-button cd-button-primary">
+                                Enroll in This Course
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}?next={{ request.path|urlencode }}" class="cd-button cd-button-primary">
+                            Login to Enroll
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    {% endif %}
+
+                    <a href="#course-content" class="cd-button cd-button-secondary">
+                        Explore Content
+                    </a>
+                </div>
+
+                {% if user.is_authenticated and is_enrolled %}
+                    <div class="cd-enrolled-note">
+                        <i class="fa-solid fa-circle-check"></i>
+                        You are enrolled in this course.
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- COURSE VISUAL -->
+            <div class="cd-hero-visual">
+                <div class="cd-visual-glow"></div>
+
+                <div class="cd-visual-card">
+                    {% if course.thumbnail %}
+                        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="cd-course-image">
+                    {% else %}
+                        <div class="cd-visual-placeholder">
+                            <div class="cd-placeholder-orbit"></div>
+                            <div class="cd-placeholder-icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span>LEARNIFY</span>
+                            <strong>Learn. Practice. Grow.</strong>
+                        </div>
+                    {% endif %}
+
+                    <div class="cd-visual-caption">
+                        <div class="cd-caption-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <strong>Your learning journey</strong>
+                            <small>Start building new skills today</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square cd-caption-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="cd-floating-card cd-floating-top">
+                    <span class="cd-floating-icon purple">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </span>
+                    <div>
+                        <strong>Video Lessons</strong>
+                        <small>Learn step by step</small>
+                    </div>
+                </div>
+
+                <div class="cd-floating-card cd-floating-bottom">
+                    <span class="cd-floating-icon cyan">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </span>
+                    <div>
+                        <strong>Study Resources</strong>
+                        <small>Learn beyond the lessons</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- QUICK HIGHLIGHTS -->
+    <section class="cd-highlights">
+        <div class="cd-container cd-highlights-grid">
+            <div class="cd-highlight">
+                <span class="cd-highlight-icon purple">
+                    <i class="fa-solid fa-circle-play"></i>
+                </span>
+                <div>
+                    <strong>{{ lessons|length }}</strong>
+                    <small>Video Lessons</small>
+                </div>
+            </div>
+
+            <div class="cd-highlight">
+                <span class="cd-highlight-icon pink">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </span>
+                <div>
+                    <strong>{{ materials|length }}</strong>
+                    <small>Study Materials</small>
+                </div>
+            </div>
+
+            <div class="cd-highlight">
+                <span class="cd-highlight-icon blue">
+                    <i class="fa-solid fa-clock"></i>
+                </span>
+                <div>
+                    <strong>Flexible</strong>
+                    <small>Learning Schedule</small>
+                </div>
+            </div>
+
+            <div class="cd-highlight">
+                <span class="cd-highlight-icon green">
+                    <i class="fa-solid fa-award"></i>
+                </span>
+                <div>
+                    <strong>Skill Focused</strong>
+                    <small>Learn by doing</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- COURSE OVERVIEW -->
+    <section class="cd-section cd-overview-section">
+        <div class="cd-container cd-overview-grid">
+
+            <div class="cd-overview-copy">
+                <span class="cd-section-label">ABOUT THIS COURSE</span>
+                <h2>Discover what you'll <span>learn.</span></h2>
+
+                <div class="cd-description">
+                    {% if course.description %}
+                        {{ course.description|linebreaks }}
+                    {% else %}
+                        <p>
+                            This course is designed to help you build your knowledge
+                            and develop useful skills through guided learning.
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="cd-overview-points">
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Structured learning content
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Video-based lessons
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Downloadable study resources
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Learn at your own pace
+                    </div>
+                </div>
+            </div>
+
+            <aside class="cd-overview-card">
+                <div class="cd-overview-card-top">
+                    <span class="cd-overview-card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    <span class="cd-status">
+                        <i class="fa-solid fa-circle"></i>
+                        Available
+                    </span>
+                </div>
+
+                <h3>Ready to get started?</h3>
+                <p>Explore the lessons and resources included in this course.</p>
+
+                <div class="cd-overview-stat">
+                    <span>Course lessons</span>
+                    <strong>{{ lessons|length }}</strong>
+                </div>
+
+                <div class="cd-overview-stat">
+                    <span>Study resources</span>
+                    <strong>{{ materials|length }}</strong>
+                </div>
+
+                <div class="cd-overview-stat">
+                    <span>Course category</span>
+                    <strong>{{ course.category|default:"General" }}</strong>
+                </div>
+
+                {% if user.is_authenticated and is_enrolled %}
+                    <a href="{% url 'course_learning' course.slug %}" class="cd-card-button">
+                        Go to Learning Space
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% elif user.is_authenticated %}
+                    <form method="post" action="{% url 'enroll_course' course.slug %}">
+                        {% csrf_token %}
+                        <button type="submit" class="cd-card-button">
+                            Enroll Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}?next={{ request.path|urlencode }}" class="cd-card-button">
+                        Login to Enroll
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% endif %}
+            </aside>
+
+        </div>
+    </section>
+
+
+    <!-- LESSONS -->
+    <section class="cd-section cd-content-section" id="course-content">
+        <div class="cd-container">
+
+            <div class="cd-section-heading">
+                <span class="cd-section-label">LEARN STEP BY STEP</span>
+                <h2>Course <span>Lessons.</span></h2>
+                <p>Follow the lessons in order and build your understanding one topic at a time.</p>
+            </div>
+
+            {% if lessons %}
+                <div class="cd-lesson-list">
+                    {% for lesson in lessons %}
+                        <article class="cd-lesson-card">
+                            <div class="cd-lesson-number">
+                                {% if lesson.order %}
+                                    {{ lesson.order|stringformat:"02d" }}
+                                {% else %}
+                                    {{ forloop.counter|stringformat:"02d" }}
+                                {% endif %}
+                            </div>
+
+                            <div class="cd-lesson-icon">
+                                <i class="fa-solid fa-circle-play"></i>
+                            </div>
+
+                            <div class="cd-lesson-info">
+                                <span class="cd-item-label">VIDEO LESSON</span>
+                                <h3>{{ lesson.title }}</h3>
+                                {% if lesson.duration %}
+                                    <span class="cd-lesson-duration">
+                                        <i class="fa-regular fa-clock"></i>
+                                        {{ lesson.duration }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            {% if user.is_authenticated and is_enrolled %}
+                                <a href="{{ lesson.video_url }}" target="_blank" rel="noopener noreferrer" class="cd-lesson-action" aria-label="Watch {{ lesson.title }}">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span>Watch</span>
+                                </a>
+                            {% else %}
+                                <span class="cd-locked-action" title="Enroll to access lessons">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span>Enroll to access</span>
+                                </span>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="cd-empty-state">
+                    <span><i class="fa-solid fa-video"></i></span>
+                    <h3>Lessons are coming soon</h3>
+                    <p>The instructor has not added lessons to this course yet.</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+
+    <!-- STUDY MATERIALS -->
+    <section class="cd-section cd-material-section">
+        <div class="cd-container">
+
+            <div class="cd-section-heading">
+                <span class="cd-section-label">YOUR LEARNING RESOURCES</span>
+                <h2>Study <span>Materials.</span></h2>
+                <p>Use these resources to revise topics and strengthen your understanding.</p>
+            </div>
+
+            {% if materials %}
+                <div class="cd-material-grid">
+                    {% for material in materials %}
+                        <article class="cd-material-card">
+                            <div class="cd-material-top">
+                                <span class="cd-pdf-icon">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </span>
+                                <span class="cd-pdf-badge">PDF RESOURCE</span>
+                            </div>
+
+                            <h3>{{ material.title }}</h3>
+                            <p>Course study material to support your learning and revision.</p>
+
+                            <div class="cd-material-footer">
+                                {% if user.is_authenticated and is_enrolled %}
+                                    <a href="{{ material.pdf_file.url }}" target="_blank" rel="noopener noreferrer" class="cd-material-action">
+                                        Open PDF
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                {% else %}
+                                    <span class="cd-material-locked">
+                                        <i class="fa-solid fa-lock"></i>
+                                        Enroll to access
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="cd-empty-state">
+                    <span><i class="fa-solid fa-folder-open"></i></span>
+                    <h3>Study materials are coming soon</h3>
+                    <p>Additional resources will appear here when they are uploaded.</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+
+    <!-- BOTTOM CTA -->
+    <section class="cd-final-cta">
+        <div class="cd-cta-orb cd-cta-orb-one"></div>
+        <div class="cd-cta-orb cd-cta-orb-two"></div>
+
+        <div class="cd-container cd-cta-content">
+            <span class="cd-cta-label">YOUR FUTURE STARTS WITH LEARNING</span>
+            <h2>Take the Next Step.<br><span>Keep Moving Forward.</span></h2>
+            <p>Start exploring this course and make progress towards your goals.</p>
+
+            {% if user.is_authenticated and is_enrolled %}
+                <a href="{% url 'course_learning' course.slug %}" class="cd-button cd-cta-button">
+                    Continue Learning
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            {% elif user.is_authenticated %}
+                <form method="post" action="{% url 'enroll_course' course.slug %}">
+                    {% csrf_token %}
+                    <button type="submit" class="cd-button cd-cta-button">
+                        Enroll in This Course
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}?next={{ request.path|urlencode }}" class="cd-button cd-cta-button">
+                    Login to Get Started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            {% endif %}
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

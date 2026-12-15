@@ -1,0 +1,83 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Add Lesson | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="content-form-page">
+    <div class="container">
+
+        <div class="content-form-heading">
+            <span class="eyebrow">COURSE CONTENT</span>
+            <h1>Add a Video Lesson</h1>
+            <p>Add structured video lessons to your course.</p>
+        </div>
+
+        <div class="content-form-card">
+
+            <div class="selected-course-banner">
+                <i class="fa-solid fa-book-open"></i>
+                <div>
+                    <small>Selected Course</small>
+                    <strong>{{ course.title }}</strong>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="title">Lesson Title *</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="Example: Introduction to Python"
+                               required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="video_url">Video URL *</label>
+                        <input type="url" id="video_url" name="video_url"
+                               placeholder="https://www.youtube.com/watch?v=..."
+                               required>
+                        <small>Use a video URL that your platform is permitted to embed.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Duration</label>
+                        <input type="text" id="duration" name="duration"
+                               placeholder="Example: 15 minutes">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="order">Lesson Order *</label>
+                        <input type="number" id="order" name="order"
+                               min="1" value="1" required>
+                    </div>
+
+                </div>
+
+                <div class="form-button-row">
+                    <a href="{% url 'course_management' %}" class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Add Lesson <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

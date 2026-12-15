@@ -1,0 +1,84 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Admin Course Management | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+    <div class="container">
+
+        <div class="admin-page-heading">
+            <div>
+                <span class="eyebrow">ADMINISTRATION</span>
+                <h1>Course Management</h1>
+                <p>Review all courses published by faculty.</p>
+            </div>
+        </div>
+
+        <div class="admin-table-card">
+            <div class="admin-table-scroll">
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Faculty</th>
+                            <th>Category</th>
+                            <th>Created</th>
+                            <th>Status</th>
+                            <th>View</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for course in courses %}
+
+                        <tr>
+                            <td><strong>{{ course.title }}</strong></td>
+                            <td>{{ course.instructor.username }}</td>
+                            <td>{{ course.category }}</td>
+                            <td>{{ course.created_at|date:"d M Y" }}</td>
+
+                            <td>
+                                {% if course.is_published %}
+                                    <span class="user-status active">Published</span>
+                                {% else %}
+                                    <span class="user-status pending">Draft</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'course_details' course.slug %}"
+                                   class="admin-view-link">
+                                    View <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="admin-empty">
+                                No courses available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,190 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Create Quiz | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="content-form-page">
+    <div class="container">
+
+        <div class="content-form-heading">
+            <span class="eyebrow">ASSESSMENT BUILDER</span>
+            <h1>Create a Course Quiz</h1>
+            <p>Prepare multiple-choice questions to assess student understanding.</p>
+        </div>
+
+        <div class="content-form-card">
+
+            <div class="selected-course-banner">
+                <i class="fa-solid fa-book-open"></i>
+                <div>
+                    <small>Selected Course</small>
+                    <strong>{{ course.title }}</strong>
+                </div>
+            </div>
+
+            <form method="POST" id="facultyQuizForm">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="title">Quiz Title *</label>
+                    <input type="text" id="title" name="title"
+                           placeholder="Example: Python Basics Quiz" required>
+                </div>
+
+                <div class="form-group quiz-description-field">
+                    <label for="description">Quiz Description</label>
+                    <textarea id="description" name="description"
+                              rows="3"
+                              placeholder="Describe the quiz..."></textarea>
+                </div>
+
+                <div class="faculty-question-heading">
+                    <div>
+                        <h2>Questions</h2>
+                        <p>Add your multiple-choice questions below.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-outline"
+                            id="addQuestionButton">
+                        <i class="fa-solid fa-plus"></i> Add Question
+                    </button>
+                </div>
+
+                <div id="questionContainer">
+
+                    <div class="faculty-question-card" data-question-card>
+
+                        <div class="faculty-question-card-heading">
+                            <h3>Question 1</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Question *</label>
+                            <textarea name="question_text[]"
+                                      rows="2" required
+                                      placeholder="Enter your question"></textarea>
+                        </div>
+
+                        <div class="faculty-options-grid">
+
+                            <div class="form-group">
+                                <label>Option A *</label>
+                                <input type="text" name="option_a[]" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Option B *</label>
+                                <input type="text" name="option_b[]" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Option C *</label>
+                                <input type="text" name="option_c[]" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Option D *</label>
+                                <input type="text" name="option_d[]" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group correct-answer-field">
+                            <label>Correct Answer *</label>
+                            <select name="correct_option[]" required>
+                                <option value="">Select correct answer</option>
+                                <option value="A">Option A</option>
+                                <option value="B">Option B</option>
+                                <option value="C">Option C</option>
+                                <option value="D">Option D</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-button-row">
+                    <a href="{% url 'course_management' %}" class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Quiz <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const container = document.getElementById("questionContainer");
+    const addButton = document.getElementById("addQuestionButton");
+
+    if (!container || !addButton) return;
+
+    function updateQuestionNumbers() {
+        container.querySelectorAll("[data-question-card]").forEach(function(card, index) {
+            card.querySelector("h3").textContent = "Question " + (index + 1);
+        });
+    }
+
+    addButton.addEventListener("click", function () {
+
+        const firstCard = container.querySelector("[data-question-card]");
+        const newCard = firstCard.cloneNode(true);
+
+        newCard.querySelectorAll("textarea, input").forEach(function(input) {
+            input.value = "";
+        });
+
+        newCard.querySelectorAll("select").forEach(function(select) {
+            select.selectedIndex = 0;
+        });
+
+        const heading = document.createElement("div");
+        heading.className = "remove-question-row";
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-question-button";
+        removeButton.textContent = "Remove Question";
+
+        removeButton.addEventListener("click", function() {
+            newCard.remove();
+            updateQuestionNumbers();
+        });
+
+        heading.appendChild(removeButton);
+        newCard.appendChild(heading);
+
+        container.appendChild(newCard);
+        updateQuestionNumbers();
+
+        newCard.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+});
+
+</script>
+{% endblock %}

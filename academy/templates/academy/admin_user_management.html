@@ -1,0 +1,116 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}User Management | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-dashboard">
+    <div class="container">
+
+        <div class="admin-page-heading">
+            <div>
+                <span class="eyebrow">ADMINISTRATION</span>
+                <h1>User Management</h1>
+                <p>Monitor registered students and faculty accounts.</p>
+            </div>
+        </div>
+
+        <div class="admin-filter-card">
+
+            <form method="GET" class="admin-filter-form">
+
+                <div class="admin-search-field">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="search" name="q"
+                           value="{{ request.GET.q }}"
+                           placeholder="Search username or email...">
+                </div>
+
+                <select name="role">
+                    <option value="">All Roles</option>
+                    <option value="student"
+                        {% if request.GET.role == 'student' %}selected{% endif %}>
+                        Students
+                    </option>
+                    <option value="faculty"
+                        {% if request.GET.role == 'faculty' %}selected{% endif %}>
+                        Faculty
+                    </option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">
+                    Filter
+                </button>
+
+                <a href="{% url 'admin_user_management' %}"
+                   class="btn btn-outline">
+                    Reset
+                </a>
+
+            </form>
+
+        </div>
+
+        <div class="admin-table-card">
+            <div class="admin-table-scroll">
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for person in users %}
+
+                        <tr>
+                            <td><strong>{{ person.username }}</strong></td>
+                            <td>{{ person.email }}</td>
+                            <td>{{ person.role|title }}</td>
+                            <td>{{ person.department|default:"—" }}</td>
+                            <td>{{ person.date_joined|date:"d M Y" }}</td>
+
+                            <td>
+                                {% if person.role == 'faculty' and not person.is_approved %}
+                                    <span class="user-status pending">Pending</span>
+                                {% elif person.is_active %}
+                                    <span class="user-status active">Active</span>
+                                {% else %}
+                                    <span class="user-status inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="admin-empty">
+                                No users match your search.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

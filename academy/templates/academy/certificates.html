@@ -1,0 +1,125 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}My Certificates | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/certificates.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="certificates-page">
+    <div class="container">
+
+        <div class="certificates-hero">
+            <div>
+                <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+                <h1>My Certificates</h1>
+                <p>Celebrate your learning achievements and completed courses.</p>
+            </div>
+
+            <div class="certificate-hero-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+        </div>
+
+        <div class="certificate-summary">
+            <div>
+                <i class="fa-solid fa-certificate"></i>
+                <span>Total Certificates</span>
+                <strong>{{ certificates|length }}</strong>
+            </div>
+        </div>
+
+        <div class="certificate-grid">
+
+            {% for certificate in certificates %}
+
+            <article class="certificate-card">
+
+                <div class="certificate-preview">
+
+                    <div class="certificate-preview-border">
+
+                        <div class="certificate-logo">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            LEARNIFY
+                        </div>
+
+                        <span class="certificate-preview-label">
+                            CERTIFICATE OF COMPLETION
+                        </span>
+
+                        <p class="certificate-preview-text">
+                            This certificate is presented to
+                        </p>
+
+                        <h3>
+                            {{ request.user.get_full_name|default:request.user.username }}
+                        </h3>
+
+                        <p class="certificate-preview-text">
+                            For successfully completing
+                        </p>
+
+                        <strong class="certificate-course-name">
+                            {{ certificate.course.title }}
+                        </strong>
+
+                        <div class="certificate-preview-footer">
+                            <span>LEARNIFY</span>
+                            <span>Verified Certificate</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="certificate-card-content">
+                    <h3>{{ certificate.course.title }}</h3>
+
+                    <p>
+                        Issued on {{ certificate.issued_at|date:"d M Y" }}
+                    </p>
+
+                    <span class="certificate-id">
+                        ID: {{ certificate.certificate_id }}
+                    </span>
+
+                    <a href="{% url 'download_certificate' certificate.id %}"
+                       class="btn btn-primary certificate-download">
+                        <i class="fa-solid fa-download"></i>
+                        Download Certificate
+                    </a>
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="certificate-empty">
+                <div class="certificate-empty-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <h2>Your achievements are waiting!</h2>
+
+                <p>
+                    Complete eligible courses to earn your LEARNIFY certificates.
+                </p>
+
+                <a href="{% url 'courses' %}" class="btn btn-primary">
+                    Explore Free Courses
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

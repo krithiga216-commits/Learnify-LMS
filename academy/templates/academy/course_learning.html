@@ -1,0 +1,403 @@
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}{{ course.title }} | Learnify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/learning.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="learning-page">
+    <div class="learning-container">
+
+        <!-- TOP NAVIGATION -->
+        <div class="learning-topbar">
+            <a href="{% url 'courses' %}">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Courses
+            </a>
+
+            <a href="{% url 'student_dashboard' %}" class="learning-dashboard-link">
+                <i class="fa-solid fa-house"></i>
+                My Dashboard
+            </a>
+        </div>
+
+        <!-- COURSE BANNER -->
+        <section class="learning-course-banner">
+
+            <span class="learning-banner-label">
+                <i class="fa-solid fa-graduation-cap"></i>
+                YOUR LEARNING SPACE
+            </span>
+
+            <h1>{{ course.title }}</h1>
+
+            <p>
+                {{ course.short_description|default:"Continue learning, explore your lessons, access study materials and complete your assessments." }}
+            </p>
+
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <div class="learning-content-grid">
+
+            <main class="learning-main-content">
+
+                <!-- VIDEO LESSONS -->
+                <section class="learning-section">
+
+                    <div class="learning-section-heading">
+                        <div>
+                            <h2>
+                                <i class="fa-solid fa-circle-play"></i>
+                                Video Lessons
+                            </h2>
+                            <p>Learn step by step through your course lessons.</p>
+                        </div>
+                    </div>
+
+                    {% if lessons %}
+                    <div class="learning-lesson-list">
+
+                        {% for lesson in lessons %}
+                        <article class="learning-lesson-card">
+
+                            <div class="learning-lesson-icon">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+
+                            <div class="learning-lesson-info">
+                                <h3>{{ lesson.title }}</h3>
+
+                                <p>
+                                    Watch this lesson and strengthen your understanding.
+                                </p>
+
+                                {% if lesson.duration %}
+                                <span class="learning-lesson-duration">
+                                    <i class="fa-regular fa-clock"></i>
+                                    {{ lesson.duration }}
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="learning-lesson-action">
+                                {% if lesson.video_url %}
+                                <a href="{{ lesson.video_url }}"
+                                   class="lesson-watch-btn"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="fa-solid fa-play"></i>
+                                    Watch Lesson
+                                </a>
+                                {% else %}
+                                <span class="lesson-watch-btn">
+                                    Video unavailable
+                                </span>
+                                {% endif %}
+                            </div>
+
+                        </article>
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+                    <div class="learning-empty-state">
+                        <i class="fa-solid fa-video-slash"></i>
+                        <p>No video lessons have been added to this course yet.</p>
+                    </div>
+                    {% endif %}
+
+                </section>
+
+
+                <!-- STUDY MATERIALS -->
+                <section class="learning-section">
+
+                    <div class="learning-section-heading">
+                        <div>
+                            <h2>
+                                <i class="fa-solid fa-book-open"></i>
+                                Study Materials
+                            </h2>
+                            <p>Download resources and revise what you learn.</p>
+                        </div>
+                    </div>
+
+                    {% if materials %}
+                    <div class="learning-material-list">
+
+                        {% for material in materials %}
+                        <article class="learning-material-card">
+
+                            <div class="learning-material-icon">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+
+                            <div class="learning-material-info">
+                                <h3>{{ material.title }}</h3>
+
+                                <p>Course learning resource</p>
+
+                                <span class="learning-material-badge">
+                                    PDF RESOURCE
+                                </span>
+                            </div>
+
+                            <div class="learning-material-action">
+                                {% if material.pdf_file %}
+                                <a href="{{ material.pdf_file.url }}"
+                                   class="material-download-btn"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="fa-solid fa-download"></i>
+                                    Open PDF
+                                </a>
+                                {% else %}
+                                <span class="material-download-btn">
+                                    File unavailable
+                                </span>
+                                {% endif %}
+                            </div>
+
+                        </article>
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+                    <div class="learning-empty-state">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <p>No study materials have been uploaded yet.</p>
+                    </div>
+                    {% endif %}
+
+                </section>
+
+
+                <!-- QUIZZES -->
+                <section class="learning-section">
+
+                    <div class="learning-section-heading">
+                        <div>
+                            <h2>
+                                <i class="fa-solid fa-clipboard-question"></i>
+                                Course Quizzes
+                            </h2>
+                            <p>Test your knowledge with interactive quizzes.</p>
+                        </div>
+                    </div>
+
+                    {% if quizzes %}
+                    <div class="learning-assessment-list">
+
+                        {% for quiz in quizzes %}
+                        <article class="learning-assessment-card">
+
+                            <div class="learning-assessment-icon">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+
+                            <div class="learning-assessment-info">
+                                <h3>{{ quiz.title }}</h3>
+                                <p>Check your understanding of this course.</p>
+                            </div>
+
+                            <a href="{% url 'quiz' quiz.id %}"
+                               class="learning-assessment-btn">
+                                Start Quiz
+                            </a>
+
+                        </article>
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+                    <div class="learning-empty-state">
+                        <i class="fa-solid fa-clipboard"></i>
+                        <p>No quizzes are available for this course yet.</p>
+                    </div>
+                    {% endif %}
+
+                </section>
+
+
+                <!-- CODING ASSESSMENTS -->
+                <section class="learning-section">
+
+                    <div class="learning-section-heading">
+                        <div>
+                            <h2>
+                                <i class="fa-solid fa-code"></i>
+                                Coding Challenges
+                            </h2>
+                            <p>Apply your knowledge by solving programming problems.</p>
+                        </div>
+                    </div>
+
+                    {% if coding_assessments %}
+                    <div class="learning-assessment-list">
+
+                        {% for assessment in coding_assessments %}
+                        <article class="learning-assessment-card">
+
+                            <div class="learning-assessment-icon">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+
+                            <div class="learning-assessment-info">
+                                <h3>{{ assessment.title }}</h3>
+                                <p>Practice coding and improve your problem-solving skills.</p>
+                            </div>
+
+                            <a href="{% url 'coding_assessment' assessment.id %}"
+                               class="learning-assessment-btn">
+                                Solve Now
+                            </a>
+
+                        </article>
+                        {% endfor %}
+
+                    </div>
+
+                    {% else %}
+                    <div class="learning-empty-state">
+                        <i class="fa-solid fa-code"></i>
+                        <p>No coding challenges have been added yet.</p>
+                    </div>
+                    {% endif %}
+
+                </section>
+
+            </main>
+
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="learning-sidebar">
+
+                <!-- COURSE OVERVIEW -->
+                <div class="learning-sidebar-card">
+
+                    <div class="learning-sidebar-heading">
+                        <span class="sidebar-icon">
+                            <i class="fa-solid fa-book"></i>
+                        </span>
+
+                        <h3>Course Overview</h3>
+                    </div>
+
+                    <p>
+                        Welcome to your learning space. Complete the lessons,
+                        review the study materials and attempt the assessments
+                        to strengthen your skills.
+                    </p>
+
+                    <div class="learning-sidebar-link">
+                        <span><i class="fa-solid fa-play"></i> Video Lessons</span>
+                        <strong>{{ lessons|length }}</strong>
+                    </div>
+
+                    <div class="learning-sidebar-link">
+                        <span><i class="fa-solid fa-file-pdf"></i> Study Materials</span>
+                        <strong>{{ materials|length }}</strong>
+                    </div>
+
+                    <div class="learning-sidebar-link">
+                        <span><i class="fa-solid fa-clipboard-question"></i> Quizzes</span>
+                        <strong>{{ quizzes|length }}</strong>
+                    </div>
+
+                    <div class="learning-sidebar-link">
+                        <span><i class="fa-solid fa-code"></i> Coding Tasks</span>
+                        <strong>{{ coding_assessments|length }}</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- LEARNING TIPS -->
+                <div class="learning-sidebar-card">
+
+                    <div class="learning-sidebar-heading">
+                        <span class="sidebar-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </span>
+
+                        <h3>Learning Tips</h3>
+                    </div>
+
+                    <p>
+                        <i class="fa-solid fa-check"></i>
+                        Watch each lesson carefully.
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-check"></i>
+                        Read the study materials.
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-check"></i>
+                        Practise what you learn.
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-check"></i>
+                        Attempt the available assessments.
+                    </p>
+
+                </div>
+
+
+                <!-- CERTIFICATE -->
+                <div class="learning-sidebar-card">
+
+                    <div class="learning-sidebar-heading">
+                        <span class="sidebar-icon">
+                            <i class="fa-solid fa-award"></i>
+                        </span>
+
+                        <h3>Your Achievement</h3>
+                    </div>
+
+                    <p>
+                        Keep learning and complete the required course
+                        assessments to work towards your certificate.
+                    </p>
+
+                    <a href="{% url 'certificates' %}" class="learning-sidebar-link">
+                        <span>View My Certificates</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- BOTTOM ACTIONS -->
+        <div class="learning-bottom-actions">
+
+            <a href="{% url 'courses' %}">
+                <i class="fa-solid fa-book-open"></i>
+                Explore More Courses
+            </a>
+
+            <a href="{% url 'student_dashboard' %}">
+                <i class="fa-solid fa-gauge-high"></i>
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

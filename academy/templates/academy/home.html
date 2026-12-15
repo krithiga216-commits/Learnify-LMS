@@ -1,0 +1,352 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}LEARNIFY | Learn Without Limits{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- HERO -->
+    <section class="lp-hero">
+        <div class="lp-hero-orb lp-orb-one"></div>
+        <div class="lp-hero-orb lp-orb-two"></div>
+
+        <div class="lp-container lp-hero-grid">
+
+            <div class="lp-hero-copy">
+                <span class="lp-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    YOUR FUTURE STARTS HERE
+                </span>
+
+                <h1>
+                    Unlock Your
+                    <span>Potential.</span>
+                    Learn Without
+                    <span class="lp-gradient-text">Limits.</span>
+                </h1>
+
+                <p class="lp-hero-description">
+                    Explore practical courses, discover new skills and
+                    build your future with LEARNIFY. Quality learning,
+                    completely free.
+                </p>
+
+                <div class="lp-hero-buttons">
+                    <a href="{% url 'courses' %}" class="lp-button lp-button-primary">
+                        Explore Courses
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'about' %}" class="lp-button lp-button-secondary">
+                        Discover More
+                    </a>
+                </div>
+
+                <div class="lp-hero-points">
+                    <span><i class="fa-solid fa-circle-check"></i> 100% Free</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Learn at Your Pace</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Skill Focused</span>
+                </div>
+            </div>
+
+            <!-- BUILT-IN HERO ILLUSTRATION -->
+            <div class="lp-hero-art">
+
+                <div class="lp-art-glow"></div>
+
+                <div class="lp-art-window">
+                    <div class="lp-art-topbar">
+                        <div class="lp-art-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="lp-art-top-label">YOUR LEARNING SPACE</div>
+                    </div>
+
+                    <div class="lp-art-content">
+                        <div class="lp-art-sidebar">
+                            <div class="lp-art-logo">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span class="lp-art-side-line active"></span>
+                            <span class="lp-art-side-line"></span>
+                            <span class="lp-art-side-line"></span>
+                            <span class="lp-art-side-line"></span>
+                        </div>
+
+                        <div class="lp-art-main">
+                            <div class="lp-art-welcome">
+                                <div>
+                                    <small>WELCOME TO LEARNIFY</small>
+                                    <h3>Keep learning.<br>Keep growing.</h3>
+                                </div>
+                                <div class="lp-art-avatar">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </div>
+                            </div>
+
+                            <div class="lp-art-progress">
+                                <div class="lp-art-progress-icon">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <div class="lp-art-progress-info">
+                                    <strong>Your learning journey</strong>
+                                    <span>Every lesson brings you forward</span>
+                                    <div class="lp-art-progress-track">
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <b>75%</b>
+                            </div>
+
+                            <div class="lp-art-label">EXPLORE YOUR SKILLS</div>
+
+                            <div class="lp-art-courses">
+                                <div class="lp-art-course lp-art-python">
+                                    <i class="fa-brands fa-python"></i>
+                                    <strong>Python</strong>
+                                    <small>Programming</small>
+                                </div>
+                                <div class="lp-art-course lp-art-web">
+                                    <i class="fa-solid fa-code"></i>
+                                    <strong>Web Design</strong>
+                                    <small>Development</small>
+                                </div>
+                                <div class="lp-art-course lp-art-data">
+                                    <i class="fa-solid fa-database"></i>
+                                    <strong>Database</strong>
+                                    <small>Technology</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lp-floating-note lp-note-top">
+                    <span class="lp-note-icon purple">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <div>
+                        <strong>Free Learning</strong>
+                        <small>Open to everyone</small>
+                    </div>
+                </div>
+
+                <div class="lp-floating-note lp-note-bottom">
+                    <span class="lp-note-icon cyan">
+                        <i class="fa-solid fa-award"></i>
+                    </span>
+                    <div>
+                        <strong>Keep Growing</strong>
+                        <small>One lesson at a time</small>
+                    </div>
+                </div>
+
+                <div class="lp-art-sparkle sparkle-one">✦</div>
+                <div class="lp-art-sparkle sparkle-two">✧</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TRUST STRIP -->
+    <section class="lp-trust-strip">
+        <div class="lp-container lp-trust-content">
+            <span class="lp-trust-heading">LEARN SOMETHING NEW</span>
+            <span><i class="fa-solid fa-circle-play"></i> Video Lessons</span>
+            <span><i class="fa-solid fa-file-pdf"></i> Study Materials</span>
+            <span><i class="fa-solid fa-code"></i> Practical Learning</span>
+            <span><i class="fa-solid fa-certificate"></i> Certificates</span>
+        </div>
+    </section>
+
+
+    <!-- COURSE PREVIEW -->
+    <section class="lp-section lp-course-section">
+        <div class="lp-container">
+
+            <div class="lp-section-heading">
+                <span class="lp-section-label">EXPLORE AND LEARN</span>
+                <h2>Knowledge That Moves You <span>Forward.</span></h2>
+                <p>Discover free courses designed to help you develop useful skills.</p>
+            </div>
+
+            <div class="lp-course-grid">
+
+                <article class="lp-course-card">
+                    <div class="lp-course-art lp-python-art">
+                        <i class="fa-brands fa-python"></i>
+                        <span>01</span>
+                    </div>
+                    <div class="lp-course-body">
+                        <span class="lp-course-category">PROGRAMMING</span>
+                        <h3>Python Programming</h3>
+                        <p>Build your programming foundation through Python.</p>
+                        <a href="{% url 'courses' %}">
+                            Explore course <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="lp-course-card">
+                    <div class="lp-course-art lp-database-art">
+                        <i class="fa-solid fa-database"></i>
+                        <span>02</span>
+                    </div>
+                    <div class="lp-course-body">
+                        <span class="lp-course-category">TECHNOLOGY</span>
+                        <h3>Database Management</h3>
+                        <p>Understand databases and manage information efficiently.</p>
+                        <a href="{% url 'courses' %}">
+                            Explore course <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="lp-course-card">
+                    <div class="lp-course-art lp-web-art">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>03</span>
+                    </div>
+                    <div class="lp-course-body">
+                        <span class="lp-course-category">WEB DEVELOPMENT</span>
+                        <h3>Web Development</h3>
+                        <p>Learn the fundamentals of creating modern websites.</p>
+                        <a href="{% url 'courses' %}">
+                            Explore course <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="lp-center-action">
+                <a href="{% url 'courses' %}" class="lp-button lp-button-primary">
+                    View All Courses <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- BENEFITS -->
+    <section class="lp-section lp-benefits-section">
+        <div class="lp-container">
+
+            <div class="lp-section-heading">
+                <span class="lp-section-label">WHY LEARNIFY?</span>
+                <h2>Learning Made <span>Simple.</span></h2>
+                <p>Everything you need to keep moving forward.</p>
+            </div>
+
+            <div class="lp-benefits-grid">
+
+                <article class="lp-benefit-card">
+                    <div class="lp-benefit-icon purple">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3>Completely Free</h3>
+                    <p>Explore learning resources without subscription fees.</p>
+                </article>
+
+                <article class="lp-benefit-card">
+                    <div class="lp-benefit-icon blue">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3>Flexible Learning</h3>
+                    <p>Study at your own pace and revisit lessons anytime.</p>
+                </article>
+
+                <article class="lp-benefit-card">
+                    <div class="lp-benefit-icon cyan">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3>Practical Skills</h3>
+                    <p>Learn through structured lessons and assessments.</p>
+                </article>
+
+                <article class="lp-benefit-card">
+                    <div class="lp-benefit-icon pink">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your learning journey and achievements.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LEARNING PROCESS -->
+    <section class="lp-section lp-process-section">
+        <div class="lp-container">
+
+            <div class="lp-section-heading">
+                <span class="lp-section-label">GET STARTED</span>
+                <h2>Your Learning Journey in <span>Four Steps.</span></h2>
+                <p>A simple path from creating an account to achieving your goals.</p>
+            </div>
+
+            <div class="lp-process-grid">
+
+                <article class="lp-process-card">
+                    <span class="lp-step-number">01</span>
+                    <div class="lp-process-icon"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3>Create Account</h3>
+                    <p>Register for your free learning account.</p>
+                </article>
+
+                <article class="lp-process-card">
+                    <span class="lp-step-number">02</span>
+                    <div class="lp-process-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Choose a Course</h3>
+                    <p>Find a course that matches your interests.</p>
+                </article>
+
+                <article class="lp-process-card">
+                    <span class="lp-step-number">03</span>
+                    <div class="lp-process-icon"><i class="fa-solid fa-play"></i></div>
+                    <h3>Start Learning</h3>
+                    <p>Watch lessons and explore learning materials.</p>
+                </article>
+
+                <article class="lp-process-card">
+                    <span class="lp-step-number">04</span>
+                    <div class="lp-process-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Achieve More</h3>
+                    <p>Complete assessments and earn certificates.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="lp-final-cta">
+        <div class="lp-cta-decoration lp-cta-decoration-one"></div>
+        <div class="lp-cta-decoration lp-cta-decoration-two"></div>
+
+        <div class="lp-container lp-cta-content">
+            <span class="lp-cta-label">START YOUR JOURNEY</span>
+            <h2>Small Steps Today.<br><span>Big Possibilities Tomorrow.</span></h2>
+            <p>Your next learning adventure starts right here.</p>
+
+            <a href="{% url 'register' %}" class="lp-button lp-cta-button">
+                Join LEARNIFY <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

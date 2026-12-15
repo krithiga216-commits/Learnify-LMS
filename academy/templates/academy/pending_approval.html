@@ -1,0 +1,84 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Approval Pending | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="pending-page">
+
+    <div class="pending-card">
+
+        <div class="pending-icon">
+            <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+
+        <span class="eyebrow">FACULTY ACCOUNT VERIFICATION</span>
+
+        <h1>Approval Pending</h1>
+
+        <p class="pending-description">
+            Thank you for registering as a faculty member at LEARNIFY.
+            Your account is currently waiting for administrator approval.
+        </p>
+
+        <div class="pending-status">
+            <span class="pending-status-dot"></span>
+            Awaiting Administrator Review
+        </div>
+
+        <div class="pending-information">
+
+            <div class="pending-info-row">
+                <i class="fa-solid fa-user"></i>
+                <div>
+                    <strong>Account</strong>
+                    <span>{{ request.user.get_full_name|default:request.user.username }}</span>
+                </div>
+            </div>
+
+            <div class="pending-info-row">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <strong>Email</strong>
+                    <span>{{ request.user.email }}</span>
+                </div>
+            </div>
+
+            <div class="pending-info-row">
+                <i class="fa-solid fa-user-tie"></i>
+                <div>
+                    <strong>Account Type</strong>
+                    <span>Faculty</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="pending-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>
+                You will be able to access your faculty dashboard after the
+                administrator approves your registration.
+            </p>
+        </div>
+
+        <a href="{% url 'logout' %}" class="btn btn-primary pending-logout">
+            Logout
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </a>
+
+        <p class="pending-footer">
+            Need assistance? Contact your platform administrator.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

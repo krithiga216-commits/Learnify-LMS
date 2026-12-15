@@ -1,0 +1,211 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Coding Submissions | Learnify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/faculty_coding_submissions.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="faculty-submissions-page">
+
+    <div class="fcs-header">
+        <div>
+            <span class="fcs-eyebrow">FACULTY WORKSPACE</span>
+            <h1>Coding Submissions</h1>
+            <p>Review student solutions, evaluate their work, and provide feedback.</p>
+        </div>
+
+        <a href="{% url 'faculty_dashboard' %}" class="fcs-back-btn">
+            ← Dashboard
+        </a>
+    </div>
+
+    <div class="fcs-summary">
+        <div class="fcs-summary-card">
+            <span>Total Submissions</span>
+            <strong>{{ submissions|length }}</strong>
+        </div>
+    </div>
+
+    {% if submissions %}
+
+        <div class="fcs-submission-list">
+
+            {% for submission in submissions %}
+
+                <article class="fcs-card">
+
+                    <div class="fcs-card-header">
+                        <div>
+                            <span class="fcs-course-name">
+                                {{ submission.assessment.course.title }}
+                            </span>
+
+                            <h2>{{ submission.assessment.title }}</h2>
+
+                            <p class="fcs-student">
+                                Student: <strong>{{ submission.student.username }}</strong>
+                            </p>
+                        </div>
+
+                        <span class="fcs-status status-{{ submission.status }}">
+                            {{ submission.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="fcs-submission-info">
+                        <div>
+                            <span>Language</span>
+                            <strong>{{ submission.language }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Submitted</span>
+                            <strong>{{ submission.submitted_at|date:"d M Y, h:i A" }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Maximum Marks</span>
+                            <strong>{{ submission.assessment.max_score }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Current Score</span>
+                            <strong>{{ submission.score }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="fcs-code-section">
+                        <h3>Student's Source Code</h3>
+                        <pre><code>{{ submission.source_code }}</code></pre>
+                    </div>
+
+                    {% if submission.status != "pending" %}
+                        <div class="fcs-previous-feedback">
+                            <h3>Previous Evaluation</h3>
+
+                            <p>
+                                <strong>Evaluated by:</strong>
+                                {{ submission.evaluated_by.username|default:"Faculty" }}
+                            </p>
+
+                            <p>
+                                <strong>Feedback:</strong>
+                                {{ submission.feedback|default:"No feedback provided." }}
+                            </p>
+
+                            {% if submission.evaluated_at %}
+                                <p>
+                                    <strong>Evaluated on:</strong>
+                                    {{ submission.evaluated_at|date:"d M Y, h:i A" }}
+                                </p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="fcs-evaluation">
+                        <h3>
+                            {% if submission.status == "pending" %}
+                                Evaluate Submission
+                            {% else %}
+                                Update Evaluation
+                            {% endif %}
+                        </h3>
+
+                        <form method="POST"
+                              action="{% url 'evaluate_coding_submission' submission.id %}"
+                              class="fcs-evaluation-form">
+
+                            {% csrf_token %}
+
+                            <div class="fcs-form-row">
+
+                                <div class="fcs-field">
+                                    <label for="status-{{ submission.id }}">Evaluation Status</label>
+
+                                    <select
+                                        id="status-{{ submission.id }}"
+                                        name="status"
+                                        required>
+
+                                        <option value="accepted"
+                                            {% if submission.status == "accepted" %}selected{% endif %}>
+                                            Accepted
+                                        </option>
+
+                                        <option value="rejected"
+                                            {% if submission.status == "rejected" %}selected{% endif %}>
+                                            Rejected
+                                        </option>
+
+                                        <option value="error"
+                                            {% if submission.status == "error" %}selected{% endif %}>
+                                            Error
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <div class="fcs-field">
+                                    <label for="score-{{ submission.id }}">Marks</label>
+
+                                    <input
+                                        type="number"
+                                        id="score-{{ submission.id }}"
+                                        name="score"
+                                        min="0"
+                                        max="{{ submission.assessment.max_score }}"
+                                        value="{{ submission.score }}"
+                                        required>
+
+                                    <small>
+                                        Maximum: {{ submission.assessment.max_score }} marks
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="fcs-field">
+                                <label for="feedback-{{ submission.id }}">Faculty Feedback</label>
+
+                                <textarea
+                                    id="feedback-{{ submission.id }}"
+                                    name="feedback"
+                                    rows="4"
+                                    placeholder="Write feedback, corrections, or suggestions...">{{ submission.feedback }}</textarea>
+                            </div>
+
+                            <button type="submit" class="fcs-submit-btn">
+                                {% if submission.status == "pending" %}
+                                    Submit Evaluation
+                                {% else %}
+                                    Update Evaluation
+                                {% endif %}
+                            </button>
+
+                        </form>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="fcs-empty-state">
+            <div class="fcs-empty-icon">⌘</div>
+            <h2>No submissions yet</h2>
+            <p>Student coding submissions will appear here when they submit their solutions.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

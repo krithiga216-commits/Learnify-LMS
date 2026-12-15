@@ -1,0 +1,273 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}{{ assessment.title }} | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/assessment.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="coding-page">
+    <div class="container">
+
+        <!-- TOP BAR -->
+
+        <div class="coding-topbar">
+            <a href="{% url 'course_learning' assessment.course.slug %}"
+               class="coding-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Course
+            </a>
+
+            <span class="coding-free-label">
+                <i class="fa-solid fa-code"></i>
+                CODING ASSESSMENT
+            </span>
+        </div>
+
+        <div class="coding-layout">
+
+            <!-- PROBLEM DESCRIPTION -->
+
+            <div class="coding-problem-panel">
+
+                <span class="eyebrow">PROBLEM STATEMENT</span>
+
+                <h1>{{ assessment.title }}</h1>
+
+                <div class="coding-course-label">
+                    {{ assessment.course.title }}
+                </div>
+
+                <div class="coding-problem-content">
+                    {{ assessment.problem_statement|linebreaks }}
+                </div>
+
+                <div class="coding-description-block">
+                    <h3>Input Description</h3>
+                    <p>{{ assessment.input_description|linebreaksbr }}</p>
+                </div>
+
+                <div class="coding-description-block">
+                    <h3>Output Description</h3>
+                    <p>{{ assessment.output_description|linebreaksbr }}</p>
+                </div>
+
+                <div class="coding-marks-info">
+                    <i class="fa-solid fa-award"></i>
+                    Maximum Marks:
+                    <strong>{{ assessment.max_score }}</strong>
+                </div>
+
+            </div>
+
+            <!-- CODE EDITOR -->
+
+            <div class="coding-editor-panel">
+
+                <div class="coding-editor-heading">
+                    <div>
+                        <h2>Code Editor</h2>
+                        <p>Write your solution below.</p>
+                    </div>
+
+                    <span class="editor-status">
+                        <i class="fa-solid fa-circle"></i>
+                        Ready
+                    </span>
+                </div>
+
+                <form method="POST"
+                      action="{% url 'coding_assessment' assessment.id %}"
+                      id="codingForm">
+
+                    {% csrf_token %}
+
+                    <div class="coding-editor-toolbar">
+
+                        <label for="language">Programming Language</label>
+
+                        <select name="language" id="language" required>
+                            <option value="python">Python 3</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="c">C</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+
+                    </div>
+
+                    <textarea
+                        name="source_code"
+                        id="sourceCode"
+                        class="code-editor"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        placeholder="# Write your code here..."
+                        required></textarea>
+
+                    <div class="coding-editor-footer">
+                        <span id="codeCharacterCount">0 characters</span>
+
+                        <button type="button"
+                                class="editor-clear-btn"
+                                id="clearCode">
+                            <i class="fa-solid fa-eraser"></i>
+                            Clear
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary coding-submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit Solution
+                    </button>
+
+                </form>
+
+                <div class="coding-security-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your code will be reviewed manually by your course faculty.
+                    Your results will appear below after evaluation.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUBMISSION HISTORY -->
+
+        <div class="coding-history-card">
+
+            <div class="coding-history-heading">
+                <div>
+                    <span class="eyebrow">YOUR PROGRESS</span>
+                    <h2>My Coding Submissions</h2>
+                    <p>Track your submissions and faculty evaluations.</p>
+                </div>
+
+                <span class="coding-total-count">
+                    {{ submissions|length }} Submission{{ submissions|length|pluralize }}
+                </span>
+            </div>
+
+            {% for submission in submissions %}
+
+            <div class="coding-result-card">
+
+                <div class="coding-result-top">
+
+                    <div>
+                        <span class="coding-result-label">SUBMISSION</span>
+                        <h3>{{ submission.language|title }}</h3>
+                        <p>
+                            Submitted:
+                            {{ submission.submitted_at|date:"d M Y, h:i A" }}
+                        </p>
+                    </div>
+
+                    <span class="submission-status {{ submission.status }}">
+                        {{ submission.get_status_display }}
+                    </span>
+
+                </div>
+
+                <div class="coding-result-details">
+
+                    <div class="coding-result-detail">
+                        <span>Evaluation Status</span>
+                        <strong>{{ submission.get_status_display }}</strong>
+                    </div>
+
+                    <div class="coding-result-detail">
+                        <span>Marks Obtained</span>
+
+                        {% if submission.status == "pending" %}
+                            <strong>Awaiting evaluation</strong>
+                        {% else %}
+                            <strong>
+                                {{ submission.score }} / {{ assessment.max_score }}
+                            </strong>
+                        {% endif %}
+                    </div>
+
+                    <div class="coding-result-detail">
+                        <span>Evaluation Date</span>
+
+                        {% if submission.evaluated_at %}
+                            <strong>
+                                {{ submission.evaluated_at|date:"d M Y, h:i A" }}
+                            </strong>
+                        {% else %}
+                            <strong>Not evaluated yet</strong>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="coding-feedback">
+
+                    <h4>
+                        <i class="fa-solid fa-comment-dots"></i>
+                        Faculty Feedback
+                    </h4>
+
+                    {% if submission.status == "pending" %}
+
+                        <p class="feedback-pending">
+                            Your submission is waiting for faculty review.
+                        </p>
+
+                    {% elif submission.feedback %}
+
+                        <p>{{ submission.feedback|linebreaksbr }}</p>
+
+                    {% else %}
+
+                        <p>No additional feedback provided.</p>
+
+                    {% endif %}
+
+                </div>
+
+                <details class="coding-view-code">
+                    <summary>
+                        <i class="fa-solid fa-code"></i>
+                        View Submitted Code
+                    </summary>
+
+                    <pre><code>{{ submission.source_code }}</code></pre>
+                </details>
+
+            </div>
+
+            {% empty %}
+
+            <div class="coding-history-empty">
+                <div class="coding-empty-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+
+                <h3>No submissions yet</h3>
+
+                <p>
+                    Your submitted coding solutions and evaluation results
+                    will appear here.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'academy/js/assessment.js' %}"></script>
+{% endblock %}

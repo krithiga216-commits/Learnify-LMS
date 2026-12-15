@@ -1,0 +1,584 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/student_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="student-dashboard-page">
+
+    <!-- HERO SECTION -->
+    <section class="sd-hero">
+        <div class="sd-hero-orb sd-orb-one"></div>
+        <div class="sd-hero-orb sd-orb-two"></div>
+
+        <div class="sd-container sd-hero-grid">
+
+            <div class="sd-welcome-copy">
+                <span class="sd-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    YOUR PERSONAL LEARNING SPACE
+                </span>
+
+                <h1>
+                    Welcome back,
+                    <span>{{ user.first_name|default:user.username }}!</span>
+                </h1>
+
+                <p>
+                    Every lesson is a new opportunity to grow.
+                    Continue your learning journey and take another
+                    step towards achieving your goals.
+                </p>
+
+                <div class="sd-hero-actions">
+                    <a href="{% url 'courses' %}" class="sd-button sd-button-primary">
+                        Explore Courses
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#my-courses" class="sd-button sd-button-secondary">
+                        My Learning
+                    </a>
+                </div>
+
+                <div class="sd-hero-points">
+                    <span><i class="fa-solid fa-circle-check"></i> Learn at your pace</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Free courses</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Build your skills</span>
+                </div>
+            </div>
+
+            <!-- PROFILE AND CALENDAR -->
+            <div class="sd-sidebar-widgets">
+
+                <div class="sd-profile-card">
+                    <div class="sd-profile-top">
+                        <span class="sd-profile-label">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            STUDENT PROFILE
+                        </span>
+
+                        <span class="sd-profile-status">
+                            <span></span> Active
+                        </span>
+                    </div>
+
+                    <div class="sd-profile-details">
+                        <div class="sd-profile-avatar">
+                            {% if user.first_name %}
+                                {{ user.first_name|first|upper }}
+                            {% else %}
+                                {{ user.username|first|upper }}
+                            {% endif %}
+                        </div>
+
+                        <div class="sd-profile-info">
+                            <h3>{{ user.get_full_name|default:user.username }}</h3>
+                            <p>{{ user.email|default:"Email not added" }}</p>
+                            <span>Student Account</span>
+                        </div>
+                    </div>
+
+                    <div class="sd-profile-divider"></div>
+
+                    <div class="sd-profile-footer">
+                        <div>
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>LEARNIFY Student</span>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>{{ total_enrollments }} Courses</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sd-calendar-card">
+                    <div class="sd-calendar-heading">
+                        <div>
+                            <span class="sd-calendar-label">
+                                <i class="fa-regular fa-calendar"></i>
+                                YOUR CALENDAR
+                            </span>
+                            <h3 id="sd-calendar-month">Loading...</h3>
+                        </div>
+
+                        <div class="sd-calendar-controls">
+                            <button type="button" id="sd-calendar-prev" aria-label="Previous month">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+
+                            <button type="button" id="sd-calendar-next" aria-label="Next month">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sd-calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div class="sd-calendar-days" id="sd-calendar-days"></div>
+
+                    <div class="sd-calendar-footer">
+                        <span class="sd-today-dot"></span>
+                        <span>Today</span>
+                        <button type="button" id="sd-calendar-today">Go to today</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="sd-main-section">
+        <div class="sd-container">
+
+            <!-- DASHBOARD HEADING -->
+            <div class="sd-section-heading">
+                <div>
+                    <span class="sd-section-label">YOUR LEARNING SPACE</span>
+                    <h2>Let's Make Progress <span>Together.</span></h2>
+                    <p>Everything you need to continue your learning journey.</p>
+                </div>
+
+                <a href="{% url 'courses' %}" class="sd-text-link">
+                    Browse all courses
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="sd-stats-grid">
+
+                <div class="sd-stat-card sd-stat-purple">
+                    <div class="sd-stat-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <span>ENROLLED COURSES</span>
+                        <h3>{{ total_enrollments }}</h3>
+                        <p>Your learning collection</p>
+                    </div>
+                </div>
+
+                <div class="sd-stat-card sd-stat-blue">
+                    <div class="sd-stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span>COMPLETED LESSONS</span>
+                        <h3>{{ completed_lessons }}</h3>
+                        <p>Your learning progress</p>
+                    </div>
+                </div>
+
+                <div class="sd-stat-card sd-stat-cyan">
+                    <div class="sd-stat-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <span>CODE SUBMISSIONS</span>
+                        <h3>{{ total_submissions }}</h3>
+                        <p>Your coding practice activity</p>
+                    </div>
+                </div>
+
+                <div class="sd-stat-card sd-stat-orange">
+                    <div class="sd-stat-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <span>CERTIFICATES</span>
+                        <h3>{{ total_certificates }}</h3>
+                        <p>Your earned achievements</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MY COURSES -->
+            <section class="sd-my-courses" id="my-courses">
+                <div class="sd-section-heading">
+                    <div>
+                        <span class="sd-section-label">KEEP LEARNING</span>
+                        <h2>My <span>Courses.</span></h2>
+                        <p>Pick up where you left off and keep moving forward.</p>
+                    </div>
+                </div>
+
+                {% if enrollments %}
+                    <div class="sd-course-grid">
+                        {% for enrollment in enrollments %}
+                            <article class="sd-course-card">
+
+                                <div class="sd-course-image">
+                                    {% if enrollment.course.thumbnail %}
+                                        <img
+                                            src="{{ enrollment.course.thumbnail.url }}"
+                                            alt="{{ enrollment.course.title }}"
+                                        >
+                                    {% else %}
+                                        <div class="sd-course-placeholder">
+                                            <i class="fa-solid fa-book-open"></i>
+                                        </div>
+                                    {% endif %}
+
+                                    <span class="sd-course-badge">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Enrolled
+                                    </span>
+                                </div>
+
+                                <div class="sd-course-body">
+                                    <span class="sd-course-category">
+                                        {{ enrollment.course.category|default:"GENERAL" }}
+                                    </span>
+
+                                    <h3>{{ enrollment.course.title }}</h3>
+
+                                    <p class="sd-course-description">
+                                        {{ enrollment.course.short_description|default:"Continue exploring lessons and building your skills." }}
+                                    </p>
+
+                                    <!-- COURSE PROGRESS -->
+                                    <div class="sd-progress-section">
+                                        <div class="sd-progress-heading">
+                                            <span>Course Progress</span>
+                                            <strong>{{ enrollment.progress|default:0 }}%</strong>
+                                        </div>
+
+                                        <div class="sd-progress-track">
+                                            <div
+                                                class="sd-progress-fill"
+                                                style="width: {{ enrollment.progress|default:0 }}%;"
+                                            ></div>
+                                        </div>
+
+                                        <!-- NEW: LESSON PROGRESS DETAILS -->
+                                        <div class="sd-lesson-progress-details">
+                                            <span>
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                {{ enrollment.completed_lessons|default:0 }}
+                                                Completed
+                                            </span>
+
+                                            <span>
+                                                {{ enrollment.total_lessons|default:0 }}
+                                                Total Lessons
+                                            </span>
+                                        </div>
+
+                                        <div class="sd-remaining-lessons">
+                                            {{ enrollment.remaining_lessons|default:0 }}
+                                            lessons remaining
+                                        </div>
+                                    </div>
+
+                                    <div class="sd-course-footer">
+                                        <span>
+                                            <i class="fa-solid fa-calendar-check"></i>
+                                            Joined {{ enrollment.enrolled_at|date:"M d, Y" }}
+                                        </span>
+                                    </div>
+
+                                    <a
+                                        href="{% url 'course_learning' enrollment.course.slug %}"
+                                        class="sd-course-button"
+                                    >
+                                        Continue Learning
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="sd-empty-state">
+                        <div class="sd-empty-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <h3>Your learning journey starts here!</h3>
+
+                        <p>
+                            You haven't enrolled in any courses yet.
+                            Explore our courses and find something exciting to learn.
+                        </p>
+
+                        <a href="{% url 'courses' %}" class="sd-button sd-button-primary">
+                            Explore Courses
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- CODING ASSESSMENT RESULTS -->
+            <section class="sd-coding-results" id="coding-results">
+
+                <div class="sd-section-heading">
+                    <div>
+                        <span class="sd-section-label">YOUR PERFORMANCE</span>
+                        <h2>Coding Assessment <span>Results.</span></h2>
+                        <p>
+                            Track your coding submissions, marks and faculty feedback.
+                        </p>
+                    </div>
+                </div>
+
+                {% if coding_submissions %}
+
+                    <div class="sd-results-list">
+
+                        {% for submission in coding_submissions %}
+
+                            <article class="sd-result-card">
+
+                                <div class="sd-result-top">
+
+                                    <div class="sd-result-icon">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+
+                                    <div class="sd-result-heading">
+                                        <h3>{{ submission.assessment.title }}</h3>
+                                        <p>
+                                            {{ submission.assessment.course.title }}
+                                        </p>
+                                    </div>
+
+                                    <span class="sd-result-status sd-status-{{ submission.status }}">
+                                        {% if submission.status == "pending" %}
+                                            <i class="fa-solid fa-clock"></i>
+                                        {% elif submission.status == "accepted" %}
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        {% elif submission.status == "rejected" %}
+                                            <i class="fa-solid fa-circle-xmark"></i>
+                                        {% else %}
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+                                        {% endif %}
+
+                                        {{ submission.get_status_display }}
+                                    </span>
+
+                                </div>
+
+                                <div class="sd-result-details">
+
+                                    <div class="sd-result-detail">
+                                        <span>LANGUAGE</span>
+                                        <strong>{{ submission.language|upper }}</strong>
+                                    </div>
+
+                                    <div class="sd-result-detail">
+                                        <span>SUBMITTED ON</span>
+                                        <strong>{{ submission.submitted_at|date:"M d, Y" }}</strong>
+                                    </div>
+
+                                    <div class="sd-result-detail">
+                                        <span>MARKS</span>
+
+                                        {% if submission.status == "pending" %}
+                                            <strong class="sd-marks-pending">Awaiting review</strong>
+                                        {% else %}
+                                            <strong class="sd-result-marks">
+                                                {{ submission.score }}
+                                                <small>/ {{ submission.assessment.max_score }}</small>
+                                            </strong>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+                                {% if submission.status == "pending" %}
+
+                                    <div class="sd-result-feedback sd-feedback-pending">
+                                        <i class="fa-solid fa-hourglass-half"></i>
+                                        <div>
+                                            <strong>Under Faculty Review</strong>
+                                            <p>
+                                                Your code has been submitted successfully.
+                                                Your faculty will review it and publish your result here.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="sd-result-feedback">
+                                        <i class="fa-solid fa-comment-dots"></i>
+                                        <div>
+                                            <strong>Faculty Feedback</strong>
+                                            <p>
+                                                {% if submission.feedback %}
+                                                    {{ submission.feedback|linebreaksbr }}
+                                                {% else %}
+                                                    No feedback has been provided.
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {% if submission.evaluated_at %}
+                                        <div class="sd-evaluated-date">
+                                            <i class="fa-solid fa-calendar-check"></i>
+                                            Evaluated on {{ submission.evaluated_at|date:"M d, Y" }}
+                                        </div>
+                                    {% endif %}
+
+                                {% endif %}
+
+                                <details class="sd-submission-code">
+                                    <summary>
+                                        <i class="fa-solid fa-file-code"></i>
+                                        View my submitted code
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </summary>
+
+                                    <pre><code>{{ submission.source_code }}</code></pre>
+                                </details>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="sd-empty-state sd-results-empty">
+                        <div class="sd-empty-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <h3>No coding submissions yet</h3>
+
+                        <p>
+                            Once you submit a coding assessment, its review status,
+                            marks and faculty feedback will appear here.
+                        </p>
+
+                        <a href="{% url 'courses' %}" class="sd-button sd-button-primary">
+                            Explore Courses
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="sd-quick-actions">
+
+                <div class="sd-section-heading">
+                    <div>
+                        <span class="sd-section-label">EXPLORE LEARNIFY</span>
+                        <h2>Quick <span>Access.</span></h2>
+                        <p>Find what you need to make the most of your learning experience.</p>
+                    </div>
+                </div>
+
+                <div class="sd-actions-grid">
+
+                    <a href="{% url 'courses' %}" class="sd-action-card">
+                        <div class="sd-action-icon purple">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <h3>Explore Courses</h3>
+                            <p>Discover new subjects and skills.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right sd-action-arrow"></i>
+                    </a>
+
+                    <a href="#my-courses" class="sd-action-card">
+                        <div class="sd-action-icon blue">
+                            <i class="fa-solid fa-play-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Continue Learning</h3>
+                            <p>Return to your enrolled courses.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right sd-action-arrow"></i>
+                    </a>
+
+                    <a href="#coding-results" class="sd-action-card">
+                        <div class="sd-action-icon cyan">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3>Coding Results</h3>
+                            <p>View your marks and faculty feedback.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right sd-action-arrow"></i>
+                    </a>
+
+                    <a href="{% url 'certificates' %}" class="sd-action-card">
+                        <div class="sd-action-icon orange">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3>My Certificates</h3>
+                            <p>View your earned certificates.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right sd-action-arrow"></i>
+                    </a>
+
+                    <a href="{% url 'about' %}" class="sd-action-card">
+                        <div class="sd-action-icon cyan">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h3>About LEARNIFY</h3>
+                            <p>Discover our learning platform.</p>
+                        </div>
+                        <i class="fa-solid fa-arrow-right sd-action-arrow"></i>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- MOTIVATION BANNER -->
+            <section class="sd-motivation">
+                <div class="sd-motivation-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+
+                <div class="sd-motivation-content">
+                    <span>YOUR DAILY REMINDER</span>
+                    <h3>Every expert was once a beginner.</h3>
+                    <p>
+                        Stay curious, keep practising and celebrate
+                        every small step in your learning journey.
+                    </p>
+                </div>
+
+                <div class="sd-motivation-decoration">✦</div>
+            </section>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'academy/js/student_calendar.js' %}"></script>
+{% endblock %}

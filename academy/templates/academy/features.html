@@ -1,0 +1,564 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}LEARNIFY | Features{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/features.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="features-page">
+
+    <!-- HERO -->
+    <section class="ft-hero">
+        <div class="ft-hero-orb ft-orb-one"></div>
+        <div class="ft-hero-orb ft-orb-two"></div>
+
+        <div class="ft-container ft-hero-grid">
+
+            <div class="ft-hero-copy">
+
+                <span class="ft-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    EVERYTHING YOU NEED TO GROW
+                </span>
+
+                <h1>
+                    Powerful Features.
+                    <span>Meaningful Learning.</span>
+                    <span class="ft-gradient-text">Unlimited Possibilities.</span>
+                </h1>
+
+                <p>
+                    LEARNIFY brings courses, video lessons, study materials,
+                    assessments and progress tracking together in one
+                    simple learning platform.
+                </p>
+
+                <div class="ft-hero-buttons">
+                    <a href="{% url 'courses' %}" class="ft-button ft-button-primary">
+                        Explore Courses
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'about' %}" class="ft-button ft-button-secondary">
+                        About LEARNIFY
+                    </a>
+                </div>
+
+                <div class="ft-hero-points">
+                    <span><i class="fa-solid fa-circle-check"></i> Free Courses</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Practical Learning</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Learn Anywhere</span>
+                </div>
+
+            </div>
+
+            <!-- DASHBOARD ILLUSTRATION -->
+            <div class="ft-hero-art">
+
+                <div class="ft-art-glow"></div>
+
+                <div class="ft-art-window">
+
+                    <div class="ft-art-topbar">
+                        <div class="ft-art-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span>LEARNIFY DASHBOARD</span>
+                    </div>
+
+                    <div class="ft-art-layout">
+
+                        <aside class="ft-art-sidebar">
+                            <div class="ft-art-logo">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+
+                            <span class="ft-sidebar-item active">
+                                <i class="fa-solid fa-house"></i>
+                            </span>
+                            <span class="ft-sidebar-item">
+                                <i class="fa-solid fa-book-open"></i>
+                            </span>
+                            <span class="ft-sidebar-item">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </span>
+                            <span class="ft-sidebar-item">
+                                <i class="fa-solid fa-award"></i>
+                            </span>
+                        </aside>
+
+                        <div class="ft-art-main">
+
+                            <div class="ft-art-welcome">
+                                <div>
+                                    <small>YOUR LEARNING SPACE</small>
+                                    <h3>Learn something<br>amazing today.</h3>
+                                </div>
+
+                                <div class="ft-art-user">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </div>
+                            </div>
+
+                            <div class="ft-art-summary">
+                                <div class="ft-summary-icon purple">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <div>
+                                    <strong>Learning Resources</strong>
+                                    <small>Everything in one place</small>
+                                </div>
+                                <i class="fa-solid fa-arrow-right ft-summary-arrow"></i>
+                            </div>
+
+                            <div class="ft-art-heading">
+                                EXPLORE YOUR LEARNING TOOLS
+                            </div>
+
+                            <div class="ft-art-tools">
+                                <div class="ft-tool-card violet">
+                                    <i class="fa-solid fa-circle-play"></i>
+                                    <strong>Videos</strong>
+                                </div>
+
+                                <div class="ft-tool-card blue">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <strong>Materials</strong>
+                                </div>
+
+                                <div class="ft-tool-card mint">
+                                    <i class="fa-solid fa-code"></i>
+                                    <strong>Practice</strong>
+                                </div>
+
+                                <div class="ft-tool-card pink">
+                                    <i class="fa-solid fa-award"></i>
+                                    <strong>Certificates</strong>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ft-floating-card ft-floating-top">
+                    <span class="ft-floating-icon violet">
+                        <i class="fa-solid fa-book"></i>
+                    </span>
+                    <div>
+                        <strong>Learn at Your Pace</strong>
+                        <small>Your journey, your speed</small>
+                    </div>
+                </div>
+
+                <div class="ft-floating-card ft-floating-bottom">
+                    <span class="ft-floating-icon cyan">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+                    <div>
+                        <strong>Keep Progressing</strong>
+                        <small>Grow with every lesson</small>
+                    </div>
+                </div>
+
+                <span class="ft-sparkle ft-sparkle-one">✦</span>
+                <span class="ft-sparkle ft-sparkle-two">✧</span>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- QUICK HIGHLIGHTS -->
+    <section class="ft-trust-strip">
+        <div class="ft-container ft-trust-content">
+
+            <span class="ft-trust-heading">LEARN WITHOUT LIMITS</span>
+
+            <span><i class="fa-solid fa-circle-play"></i> Video Lessons</span>
+            <span><i class="fa-solid fa-file-pdf"></i> PDF Materials</span>
+            <span><i class="fa-solid fa-clipboard-check"></i> Assessments</span>
+            <span><i class="fa-solid fa-certificate"></i> Certificates</span>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN FEATURES -->
+    <section class="ft-section ft-main-section">
+        <div class="ft-container">
+
+            <div class="ft-section-heading">
+                <span class="ft-section-label">DISCOVER LEARNIFY</span>
+                <h2>Everything to Make Learning <span>Better.</span></h2>
+                <p>
+                    Explore the tools and resources that make your learning
+                    experience simple, engaging and productive.
+                </p>
+            </div>
+
+            <div class="ft-feature-grid">
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon violet">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="ft-feature-number">01</span>
+                    <h3>Structured Courses</h3>
+                    <p>
+                        Explore organised courses across different subjects
+                        and technology areas.
+                    </p>
+                    <span class="ft-feature-tag">Explore Knowledge</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon blue">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </div>
+                    <span class="ft-feature-number">02</span>
+                    <h3>Video Lessons</h3>
+                    <p>
+                        Learn concepts through video lessons and follow
+                        topics in a structured way.
+                    </p>
+                    <span class="ft-feature-tag">Visual Learning</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon pink">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <span class="ft-feature-number">03</span>
+                    <h3>Study Materials</h3>
+                    <p>
+                        Access PDF learning materials and useful resources
+                        alongside your lessons.
+                    </p>
+                    <span class="ft-feature-tag">Learn and Revise</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon cyan">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <span class="ft-feature-number">04</span>
+                    <h3>Online Quizzes</h3>
+                    <p>
+                        Test your understanding with course-related
+                        questions and assessments.
+                    </p>
+                    <span class="ft-feature-tag">Check Your Knowledge</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon orange">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <span class="ft-feature-number">05</span>
+                    <h3>Coding Practice</h3>
+                    <p>
+                        Strengthen programming knowledge through practical
+                        coding assessments.
+                    </p>
+                    <span class="ft-feature-tag">Build Practical Skills</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon green">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="ft-feature-number">06</span>
+                    <h3>Progress Tracking</h3>
+                    <p>
+                        Keep track of your learning activities and
+                        monitor your course progress.
+                    </p>
+                    <span class="ft-feature-tag">Track Your Growth</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon purple">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <span class="ft-feature-number">07</span>
+                    <h3>Certificates</h3>
+                    <p>
+                        Earn certificates after successfully completing
+                        eligible course requirements.
+                    </p>
+                    <span class="ft-feature-tag">Celebrate Achievements</span>
+                </article>
+
+                <article class="ft-feature-card">
+                    <div class="ft-feature-icon teal">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <span class="ft-feature-number">08</span>
+                    <h3>Role-Based Access</h3>
+                    <p>
+                        Dedicated spaces for students, faculty and
+                        administrators.
+                    </p>
+                    <span class="ft-feature-tag">Organised Learning</span>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LEARNING BENEFITS -->
+    <section class="ft-section ft-benefits-section">
+        <div class="ft-container">
+
+            <div class="ft-section-heading">
+                <span class="ft-section-label">THE LEARNIFY ADVANTAGE</span>
+                <h2>A Smarter Way to <span>Learn.</span></h2>
+                <p>
+                    A learning experience designed around flexibility,
+                    accessibility and skill development.
+                </p>
+            </div>
+
+            <div class="ft-benefits-grid">
+
+                <article class="ft-benefit-card">
+                    <div class="ft-benefit-icon violet">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3>Completely Free</h3>
+                    <p>
+                        Access the available learning resources without
+                        subscription fees.
+                    </p>
+                </article>
+
+                <article class="ft-benefit-card">
+                    <div class="ft-benefit-icon blue">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3>Flexible Learning</h3>
+                    <p>
+                        Learn at a comfortable pace and revisit
+                        available lessons when needed.
+                    </p>
+                </article>
+
+                <article class="ft-benefit-card">
+                    <div class="ft-benefit-icon cyan">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3>Skill Development</h3>
+                    <p>
+                        Connect theoretical concepts with practical
+                        learning activities.
+                    </p>
+                </article>
+
+                <article class="ft-benefit-card">
+                    <div class="ft-benefit-icon pink">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3>Celebrate Progress</h3>
+                    <p>
+                        Work towards your learning goals and
+                        recognise your achievements.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- USER ROLES -->
+    <section class="ft-section ft-roles-section">
+        <div class="ft-container">
+
+            <div class="ft-section-heading">
+                <span class="ft-section-label">BUILT FOR EVERYONE</span>
+                <h2>One Platform. <span>Three Roles.</span></h2>
+                <p>
+                    LEARNIFY brings students, faculty and administrators
+                    together in one organised platform.
+                </p>
+            </div>
+
+            <div class="ft-roles-grid">
+
+                <article class="ft-role-card">
+                    <div class="ft-role-top student">
+                        <div class="ft-role-icon">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <span>01</span>
+                    </div>
+
+                    <div class="ft-role-body">
+                        <span class="ft-role-label">FOR LEARNERS</span>
+                        <h3>Student</h3>
+                        <p>
+                            Discover courses, learn through lessons
+                            and test your knowledge.
+                        </p>
+
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Explore and enroll in courses</li>
+                            <li><i class="fa-solid fa-check"></i> Watch video lessons</li>
+                            <li><i class="fa-solid fa-check"></i> Access study materials</li>
+                            <li><i class="fa-solid fa-check"></i> Attempt quizzes and coding tests</li>
+                            <li><i class="fa-solid fa-check"></i> Track progress and certificates</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="ft-role-card">
+                    <div class="ft-role-top faculty">
+                        <div class="ft-role-icon">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <span>02</span>
+                    </div>
+
+                    <div class="ft-role-body">
+                        <span class="ft-role-label">FOR EDUCATORS</span>
+                        <h3>Faculty</h3>
+                        <p>
+                            Create and manage learning experiences
+                            for enrolled students.
+                        </p>
+
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Create and manage courses</li>
+                            <li><i class="fa-solid fa-check"></i> Add video lessons</li>
+                            <li><i class="fa-solid fa-check"></i> Upload study materials</li>
+                            <li><i class="fa-solid fa-check"></i> Create quizzes and coding tests</li>
+                            <li><i class="fa-solid fa-check"></i> Monitor student progress</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="ft-role-card">
+                    <div class="ft-role-top admin">
+                        <div class="ft-role-icon">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <span>03</span>
+                    </div>
+
+                    <div class="ft-role-body">
+                        <span class="ft-role-label">FOR MANAGEMENT</span>
+                        <h3>Administrator</h3>
+                        <p>
+                            Manage platform activities and maintain
+                            an organised learning environment.
+                        </p>
+
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Manage student and faculty accounts</li>
+                            <li><i class="fa-solid fa-check"></i> Approve faculty registrations</li>
+                            <li><i class="fa-solid fa-check"></i> Manage courses and content</li>
+                            <li><i class="fa-solid fa-check"></i> Oversee assessments and results</li>
+                            <li><i class="fa-solid fa-check"></i> Monitor platform activities</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LEARNING JOURNEY -->
+    <section class="ft-section ft-journey-section">
+        <div class="ft-container">
+
+            <div class="ft-section-heading">
+                <span class="ft-section-label">YOUR NEXT CHAPTER</span>
+                <h2>Start Learning in <span>Four Steps.</span></h2>
+                <p>
+                    Getting started is simple. Follow your learning
+                    journey one step at a time.
+                </p>
+            </div>
+
+            <div class="ft-journey-grid">
+
+                <article class="ft-journey-card">
+                    <span class="ft-journey-number">01</span>
+                    <div class="ft-journey-icon violet">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h3>Create an Account</h3>
+                    <p>Register and get access to your learning space.</p>
+                </article>
+
+                <article class="ft-journey-card">
+                    <span class="ft-journey-number">02</span>
+                    <div class="ft-journey-icon blue">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3>Choose a Course</h3>
+                    <p>Explore available courses and find your interest.</p>
+                </article>
+
+                <article class="ft-journey-card">
+                    <span class="ft-journey-number">03</span>
+                    <div class="ft-journey-icon cyan">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <h3>Learn and Practice</h3>
+                    <p>Study lessons and complete available assessments.</p>
+                </article>
+
+                <article class="ft-journey-card">
+                    <span class="ft-journey-number">04</span>
+                    <div class="ft-journey-icon pink">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3>Achieve Your Goals</h3>
+                    <p>Monitor your progress and celebrate achievements.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="ft-final-cta">
+
+        <div class="ft-cta-decoration ft-cta-decoration-one"></div>
+        <div class="ft-cta-decoration ft-cta-decoration-two"></div>
+
+        <div class="ft-container ft-cta-content">
+
+            <span class="ft-cta-label">YOUR FUTURE STARTS HERE</span>
+
+            <h2>
+                Make Learning Count.<br>
+                <span>Make Every Step Matter.</span>
+            </h2>
+
+            <p>
+                Discover new skills, explore new possibilities
+                and begin your journey with LEARNIFY.
+            </p>
+
+            <a href="{% url 'register' %}" class="ft-button ft-cta-button">
+                Get Started Today
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

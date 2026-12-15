@@ -1,0 +1,231 @@
+
+.certificates-page {
+    padding: 55px 0 90px;
+}
+
+.certificates-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+    border-radius: 18px;
+    background: linear-gradient(115deg, #171d3d, #30246b 65%, #5140a2);
+    color: white;
+}
+
+.certificates-hero .eyebrow {
+    color: #c4b8ff;
+}
+
+.certificates-hero h1 {
+    font-size: 34px;
+    margin: 11px 0;
+}
+
+.certificates-hero p {
+    color: #d6d4e9;
+    font-size: 13px;
+}
+
+.certificate-hero-icon {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 22px;
+    font-size: 40px;
+    color: #e4d8ff;
+}
+
+.certificate-summary {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 15px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.certificate-summary > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.certificate-summary i {
+    color: var(--violet);
+    font-size: 19px;
+}
+
+.certificate-summary span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.certificate-summary strong {
+    font-size: 20px;
+}
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 23px;
+}
+
+.certificate-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.certificate-preview {
+    padding: 20px;
+    background: #f3f0ff;
+}
+
+.certificate-preview-border {
+    min-height: 245px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid #b8a7f6;
+    outline: 1px solid #e0d9ff;
+    outline-offset: -7px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.certificate-logo {
+    color: #5d43b5;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.certificate-logo i {
+    margin-right: 5px;
+}
+
+.certificate-preview-label {
+    margin: 19px 0 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #8b6b36;
+}
+
+.certificate-preview-text {
+    color: #777;
+    font-size: 10px;
+    margin: 6px 0;
+}
+
+.certificate-preview-border h3 {
+    color: #29234b;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.certificate-course-name {
+    color: #5d43b5;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.certificate-preview-footer {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 23px;
+    color: #777;
+    font-size: 9px;
+}
+
+.certificate-card-content {
+    padding: 21px;
+}
+
+.certificate-card-content h3 {
+    font-size: 17px;
+}
+
+.certificate-card-content > p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 8px 0;
+}
+
+.certificate-id {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.certificate-download {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.certificate-empty {
+    grid-column: 1 / -1;
+    padding: 65px 20px;
+    text-align: center;
+    border: 1px dashed #d9d2f5;
+    border-radius: 16px;
+    background: white;
+}
+
+.certificate-empty-icon {
+    font-size: 45px;
+    color: var(--violet);
+    margin-bottom: 15px;
+}
+
+.certificate-empty h2 {
+    font-size: 20px;
+}
+
+.certificate-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 10px 0 20px;
+}
+
+@media (max-width: 750px) {
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificates-hero {
+        padding: 25px;
+    }
+
+    .certificate-hero-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificates-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .certificates-hero h1 {
+        font-size: 28px;
+    }
+}

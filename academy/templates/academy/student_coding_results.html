@@ -1,0 +1,242 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}My Coding Results | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/student_coding_results.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="coding-results-page">
+
+    <!-- PAGE HEADER -->
+    <section class="results-hero">
+        <div class="results-hero-content">
+            <span class="results-eyebrow">✦ YOUR LEARNING PROGRESS</span>
+
+            <h1>My Coding Results</h1>
+
+            <p>
+                Track your coding assessment submissions, view faculty
+                evaluations and improve your programming skills.
+            </p>
+
+            <a href="{% url 'student_dashboard' %}" class="back-dashboard">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="results-hero-icon">
+            <div class="icon-circle">⌘</div>
+            <span class="icon-decoration decoration-one"></span>
+            <span class="icon-decoration decoration-two"></span>
+        </div>
+    </section>
+
+
+    <!-- SUMMARY CARDS -->
+    <section class="results-summary">
+
+        <div class="summary-card">
+            <div class="summary-icon purple">⌘</div>
+            <div>
+                <span>Total Submissions</span>
+                <h2>{{ total_submissions }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">✓</div>
+            <div>
+                <span>Accepted</span>
+                <h2>{{ accepted_count }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon orange">◷</div>
+            <div>
+                <span>Pending Review</span>
+                <h2>{{ pending_count }}</h2>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SUBMISSION RESULTS -->
+    <section class="results-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">ASSESSMENT HISTORY</span>
+                <h2>Your Submissions</h2>
+                <p>View your coding performance and faculty feedback.</p>
+            </div>
+        </div>
+
+
+        {% if submissions %}
+
+            <div class="results-list">
+
+                {% for submission in submissions %}
+
+                    <article class="result-card">
+
+                        <div class="result-card-top">
+
+                            <div class="result-title-group">
+
+                                <div class="result-code-icon">
+                                    &lt;/&gt;
+                                </div>
+
+                                <div>
+                                    <h3>
+                                        {{ submission.assessment.title }}
+                                    </h3>
+
+                                    <p>
+                                        {{ submission.assessment.course.title }}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <span class="result-status status-{{ submission.status }}">
+                                {{ submission.get_status_display }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="result-divider"></div>
+
+
+                        <div class="result-details">
+
+                            <div class="result-detail">
+                                <span>Programming Language</span>
+                                <strong>{{ submission.language|upper }}</strong>
+                            </div>
+
+                            <div class="result-detail">
+                                <span>Submitted On</span>
+                                <strong>
+                                    {{ submission.submitted_at|date:"d M Y, h:i A" }}
+                                </strong>
+                            </div>
+
+                            <div class="result-detail">
+                                <span>Maximum Marks</span>
+                                <strong>
+                                    {{ submission.assessment.max_score }}
+                                </strong>
+                            </div>
+
+                            <div class="result-detail">
+                                <span>Marks Awarded</span>
+
+                                {% if submission.status == "pending" %}
+                                    <strong class="pending-marks">Awaiting review</strong>
+                                {% else %}
+                                    <strong class="result-score">
+                                        {{ submission.score }}
+                                        <small>/ {{ submission.assessment.max_score }}</small>
+                                    </strong>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+
+                        <!-- FACULTY FEEDBACK -->
+                        <div class="feedback-box">
+
+                            <div class="feedback-heading">
+                                <span class="feedback-icon">✦</span>
+                                <h4>Faculty Feedback</h4>
+                            </div>
+
+                            {% if submission.status == "pending" %}
+
+                                <p class="pending-message">
+                                    Your solution has been submitted successfully.
+                                    Your faculty member will review it soon.
+                                </p>
+
+                            {% else %}
+
+                                {% if submission.feedback %}
+                                    <p>{{ submission.feedback }}</p>
+                                {% else %}
+                                    <p>No additional feedback provided.</p>
+                                {% endif %}
+
+                                {% if submission.evaluated_by %}
+                                    <span class="evaluated-by">
+                                        Evaluated by {{ submission.evaluated_by.get_full_name|default:submission.evaluated_by.username }}
+                                    </span>
+                                {% endif %}
+
+                                {% if submission.evaluated_at %}
+                                    <span class="evaluated-date">
+                                        Evaluated on {{ submission.evaluated_at|date:"d M Y, h:i A" }}
+                                    </span>
+                                {% endif %}
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- SOURCE CODE -->
+                        <details class="source-code-details">
+
+                            <summary>
+                                View Submitted Code
+                                <span>+</span>
+                            </summary>
+
+                            <div class="source-code-content">
+                                <pre><code>{{ submission.source_code }}</code></pre>
+                            </div>
+
+                        </details>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-results">
+
+                <div class="empty-icon">&lt;/&gt;</div>
+
+                <h3>No Coding Submissions Yet</h3>
+
+                <p>
+                    You haven't submitted any coding assessments.
+                    Explore your enrolled courses and start practising.
+                </p>
+
+                <a href="{% url 'courses' %}" class="explore-button">
+                    Explore Courses →
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

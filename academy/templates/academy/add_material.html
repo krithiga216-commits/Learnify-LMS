@@ -1,0 +1,75 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Upload Study Material | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="content-form-page">
+    <div class="container">
+
+        <div class="content-form-heading">
+            <span class="eyebrow">LEARNING RESOURCES</span>
+            <h1>Upload Study Material</h1>
+            <p>Provide useful PDF resources to support your students.</p>
+        </div>
+
+        <div class="content-form-card">
+
+            <div class="selected-course-banner">
+                <i class="fa-solid fa-book-open"></i>
+                <div>
+                    <small>Selected Course</small>
+                    <strong>{{ course.title }}</strong>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="title">Material Title *</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="Example: Python Programming Notes"
+                               required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="pdf_file">Select PDF File *</label>
+                        <input type="file" id="pdf_file" name="pdf_file"
+                               accept=".pdf,application/pdf" required>
+                        <small>Only PDF files are accepted. The server must also validate file type and size.</small>
+                    </div>
+
+                </div>
+
+                <div class="form-note">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Upload clear and readable study materials.
+                </div>
+
+                <div class="form-button-row">
+                    <a href="{% url 'course_management' %}" class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Upload Material <i class="fa-solid fa-upload"></i>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

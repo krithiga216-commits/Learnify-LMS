@@ -1,0 +1,433 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}About Us | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="about-page">
+
+    <!-- HERO SECTION -->
+    <section class="ab-hero">
+        <div class="ab-orb ab-orb-one"></div>
+        <div class="ab-orb ab-orb-two"></div>
+
+        <div class="ab-container ab-hero-grid">
+
+            <div class="ab-hero-content">
+                <span class="ab-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    GET TO KNOW US
+                </span>
+
+                <h1>
+                    Learning Today.
+                    <span class="ab-gradient-text">Leading Tomorrow.</span>
+                </h1>
+
+                <p>
+                    At LEARNIFY, we believe learning should be accessible,
+                    practical and inspiring. We bring quality learning
+                    resources together to help everyone move forward
+                    with confidence.
+                </p>
+
+                <div class="ab-hero-buttons">
+                    <a href="{% url 'courses' %}" class="ab-button ab-button-primary">
+                        Explore Courses
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#our-mission" class="ab-button ab-button-secondary">
+                        Our Mission
+                    </a>
+                </div>
+
+                <div class="ab-hero-points">
+                    <span><i class="fa-solid fa-circle-check"></i> Accessible Learning</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Practical Knowledge</span>
+                </div>
+            </div>
+
+            <!-- CSS LEARNING ILLUSTRATION -->
+            <div class="ab-hero-art">
+
+                <div class="ab-art-glow"></div>
+
+                <div class="ab-art-card">
+                    <div class="ab-art-header">
+                        <div class="ab-art-logo">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <small>WELCOME TO</small>
+                            <strong>LEARNIFY</strong>
+                        </div>
+                        <span class="ab-art-menu">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </span>
+                    </div>
+
+                    <div class="ab-art-welcome">
+                        <span>YOUR JOURNEY STARTS HERE</span>
+                        <h3>Discover.<br>Learn. Grow.</h3>
+                        <p>Build knowledge, one lesson at a time.</p>
+                    </div>
+
+                    <div class="ab-art-feature">
+                        <div class="ab-art-feature-icon purple">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <strong>Learn Something New</strong>
+                            <small>Explore your possibilities</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ab-art-arrow"></i>
+                    </div>
+
+                    <div class="ab-art-feature">
+                        <div class="ab-art-feature-icon cyan">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <strong>Build Practical Skills</strong>
+                            <small>Turn knowledge into ability</small>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ab-art-arrow"></i>
+                    </div>
+
+                    <div class="ab-art-bottom">
+                        <span><i class="fa-solid fa-circle-check"></i> Keep learning</span>
+                        <span>Keep growing ✦</span>
+                    </div>
+                </div>
+
+                <div class="ab-art-decoration ab-art-decoration-one">✦</div>
+                <div class="ab-art-decoration ab-art-decoration-two">✧</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HIGHLIGHTS -->
+    <section class="ab-highlights">
+        <div class="ab-container ab-highlights-grid">
+
+            <div class="ab-highlight">
+                <div class="ab-highlight-icon purple">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <strong>Structured Courses</strong>
+                    <span>Organised learning paths</span>
+                </div>
+            </div>
+
+            <div class="ab-highlight">
+                <div class="ab-highlight-icon cyan">
+                    <i class="fa-solid fa-circle-play"></i>
+                </div>
+                <div>
+                    <strong>Video Lessons</strong>
+                    <span>Learn through visual content</span>
+                </div>
+            </div>
+
+            <div class="ab-highlight">
+                <div class="ab-highlight-icon blue">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div>
+                    <strong>Practical Learning</strong>
+                    <span>Test your understanding</span>
+                </div>
+            </div>
+
+            <div class="ab-highlight">
+                <div class="ab-highlight-icon pink">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div>
+                    <strong>Achievements</strong>
+                    <span>Celebrate your progress</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- OUR STORY -->
+    <section class="ab-section ab-story-section">
+        <div class="ab-container">
+
+            <div class="ab-section-heading">
+                <span class="ab-section-label">OUR STORY</span>
+                <h2>More Than Just a <span>Learning Platform.</span></h2>
+                <p>
+                    A learning space designed to make knowledge easier
+                    to discover, understand and apply.
+                </p>
+            </div>
+
+            <div class="ab-story-content">
+
+                <div class="ab-story-main">
+                    <span class="ab-story-number">01 / WHO WE ARE</span>
+                    <h3>Making Learning Meaningful.</h3>
+
+                    <p>
+                        LEARNIFY is an online learning platform created
+                        to bring learners and educational resources
+                        together in one convenient space.
+                    </p>
+
+                    <p>
+                        From programming and technology to other
+                        useful subjects, learners can explore courses,
+                        access study materials and strengthen their
+                        understanding through assessments.
+                    </p>
+
+                    <p>
+                        Our goal is to make the learning experience
+                        organised, engaging and focused on continuous
+                        improvement.
+                    </p>
+                </div>
+
+                <div class="ab-story-side">
+
+                    <div class="ab-story-mini-card">
+                        <span class="ab-mini-icon purple">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </span>
+                        <div>
+                            <h4>Learn with Curiosity</h4>
+                            <p>Discover new topics and explore ideas.</p>
+                        </div>
+                    </div>
+
+                    <div class="ab-story-mini-card">
+                        <span class="ab-mini-icon cyan">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </span>
+                        <div>
+                            <h4>Practice with Purpose</h4>
+                            <p>Strengthen your knowledge through practice.</p>
+                        </div>
+                    </div>
+
+                    <div class="ab-story-mini-card">
+                        <span class="ab-mini-icon blue">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </span>
+                        <div>
+                            <h4>Grow with Confidence</h4>
+                            <p>Keep track of your learning journey.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+    <section class="ab-section ab-purpose-section" id="our-mission">
+        <div class="ab-container">
+
+            <div class="ab-section-heading">
+                <span class="ab-section-label">OUR PURPOSE</span>
+                <h2>What Drives <span>LEARNIFY.</span></h2>
+                <p>
+                    Everything we do begins with a simple belief:
+                    learning can open new possibilities.
+                </p>
+            </div>
+
+            <div class="ab-purpose-grid">
+
+                <article class="ab-purpose-card ab-mission-card">
+                    <div class="ab-purpose-top">
+                        <span class="ab-purpose-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </span>
+                        <span class="ab-purpose-tag">OUR MISSION</span>
+                    </div>
+
+                    <h3>Making Knowledge Accessible.</h3>
+
+                    <p>
+                        Our mission is to provide an accessible and
+                        organised learning environment where learners
+                        can discover courses, develop practical skills
+                        and improve their knowledge at their own pace.
+                    </p>
+
+                    <div class="ab-purpose-footer">
+                        <span>Learn with purpose</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </article>
+
+                <article class="ab-purpose-card ab-vision-card">
+                    <div class="ab-purpose-top">
+                        <span class="ab-purpose-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                        <span class="ab-purpose-tag">OUR VISION</span>
+                    </div>
+
+                    <h3>Inspiring a Future of Continuous Learning.</h3>
+
+                    <p>
+                        Our vision is to create a learning community
+                        where curiosity is encouraged, skills are
+                        strengthened and every learner feels empowered
+                        to achieve more.
+                    </p>
+
+                    <div class="ab-purpose-footer">
+                        <span>Grow without limits</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHAT WE OFFER -->
+    <section class="ab-section ab-offerings-section">
+        <div class="ab-container">
+
+            <div class="ab-section-heading">
+                <span class="ab-section-label">THE LEARNIFY EXPERIENCE</span>
+                <h2>Everything You Need to <span>Keep Growing.</span></h2>
+                <p>
+                    Learning resources and tools that support your
+                    journey from the first lesson to practical skills.
+                </p>
+            </div>
+
+            <div class="ab-offerings-grid">
+
+                <article class="ab-offering-card">
+                    <div class="ab-offering-icon purple">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </div>
+                    <span class="ab-offering-number">01</span>
+                    <h3>Video Lessons</h3>
+                    <p>
+                        Follow course lessons and understand topics
+                        through video-based learning.
+                    </p>
+                </article>
+
+                <article class="ab-offering-card">
+                    <div class="ab-offering-icon cyan">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <span class="ab-offering-number">02</span>
+                    <h3>Study Materials</h3>
+                    <p>
+                        Access learning resources and reference
+                        materials to support your studies.
+                    </p>
+                </article>
+
+                <article class="ab-offering-card">
+                    <div class="ab-offering-icon blue">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <span class="ab-offering-number">03</span>
+                    <h3>Assess Your Skills</h3>
+                    <p>
+                        Test your understanding through quizzes
+                        and practical coding assessments.
+                    </p>
+                </article>
+
+                <article class="ab-offering-card">
+                    <div class="ab-offering-icon pink">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <span class="ab-offering-number">04</span>
+                    <h3>Track Achievements</h3>
+                    <p>
+                        Follow your learning progress and work
+                        towards completing your courses.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LEARNING PHILOSOPHY -->
+    <section class="ab-philosophy-section">
+        <div class="ab-container ab-philosophy-content">
+
+            <span class="ab-philosophy-icon">
+                <i class="fa-solid fa-quote-left"></i>
+            </span>
+
+            <span class="ab-section-label">OUR BELIEF</span>
+
+            <h2>
+                Every Skill Begins With
+                <span>One Small Step.</span>
+            </h2>
+
+            <p>
+                Learning is not about how quickly you reach the finish
+                line. It is about the knowledge you gain, the skills
+                you build and the progress you make along the way.
+            </p>
+
+            <span class="ab-philosophy-signature">LEARN. PRACTICE. GROW.</span>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="ab-final-cta">
+        <div class="ab-cta-decoration ab-cta-decoration-one"></div>
+        <div class="ab-cta-decoration ab-cta-decoration-two"></div>
+
+        <div class="ab-container ab-cta-content">
+
+            <span class="ab-cta-label">YOUR JOURNEY STARTS HERE</span>
+
+            <h2>
+                Ready to Discover<br>
+                <span>What You Can Achieve?</span>
+            </h2>
+
+            <p>
+                Explore new subjects, build useful skills
+                and make every learning opportunity count.
+            </p>
+
+            <a href="{% url 'courses' %}" class="ab-button ab-cta-button">
+                Explore Courses
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

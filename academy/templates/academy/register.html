@@ -1,0 +1,246 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Create Account | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-page register-page">
+    <div class="auth-background-orb auth-orb-one"></div>
+    <div class="auth-background-orb auth-orb-two"></div>
+
+    <div class="auth-container register-container">
+
+        <div class="auth-intro">
+            <span class="auth-eyebrow">
+                <i class="fa-solid fa-sparkles"></i>
+                START SOMETHING GREAT
+            </span>
+
+            <h1>Your journey.<br>Your skills.<br><span>Your future.</span></h1>
+
+            <p>
+                Create your LEARNIFY account and take the next step
+                towards discovering knowledge and building practical skills.
+            </p>
+
+            <div class="auth-benefit-list">
+                <div>
+                    <span class="auth-benefit-icon purple">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <div>
+                        <strong>Explore courses</strong>
+                        <small>Discover learning opportunities.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="auth-benefit-icon blue">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </span>
+                    <div>
+                        <strong>Build practical skills</strong>
+                        <small>Learn through lessons and assessments.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="auth-benefit-icon cyan">
+                        <i class="fa-solid fa-certificate"></i>
+                    </span>
+                    <div>
+                        <strong>Celebrate your growth</strong>
+                        <small>Work towards your achievements.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-side-note">
+                <i class="fa-solid fa-rocket"></i>
+                Start learning. Keep growing.
+            </div>
+        </div>
+
+        <div class="auth-card register-card">
+            <div class="auth-card-heading">
+                <div class="auth-brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="auth-card-label">JOIN OUR COMMUNITY</span>
+                <h2>Create your account</h2>
+                <p>Fill in your details to get started.</p>
+            </div>
+
+            {% if messages %}
+                <div class="auth-messages">
+                    {% for message in messages %}
+                        <div class="auth-message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="auth-message error">
+                    Please review the information entered below.
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}" class="auth-form">
+                {% csrf_token %}
+
+                <div class="auth-field">
+                    <label for="register-role">Choose your account type</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-solid fa-user-tag"></i>
+                        <select name="role" id="register-role" required>
+                            <option value="student" selected>Student</option>
+                            <option value="faculty">Faculty</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="register-name">Full name</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-regular fa-user"></i>
+                        <input
+                            type="text"
+                            id="register-name"
+                            name="full_name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="register-email">Email address</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input
+                            type="email"
+                            id="register-email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div id="faculty-fields" class="faculty-fields" hidden>
+                    <div class="auth-field">
+                        <label for="register-department">Department</label>
+                        <div class="auth-input-wrap">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <input
+                                type="text"
+                                id="register-department"
+                                name="department"
+                                placeholder="Enter your department"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-faculty-id">Faculty ID</label>
+                        <div class="auth-input-wrap">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input
+                                type="text"
+                                id="register-faculty-id"
+                                name="faculty_id"
+                                placeholder="Enter your faculty ID"
+                            >
+                        </div>
+                    </div>
+
+                    <p class="faculty-review-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Faculty accounts require administrator approval.
+                    </p>
+                </div>
+
+                <div class="auth-field">
+                    <label for="register-password">Password</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password"
+                            id="register-password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="register-confirm-password">Confirm password</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password"
+                            id="register-confirm-password"
+                            name="confirm_password"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>ALREADY A MEMBER?</span></div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </p>
+
+            <div class="auth-security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Your information is used to manage your learning account.
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const roleSelect = document.getElementById("register-role");
+    const facultyFields = document.getElementById("faculty-fields");
+    const department = document.getElementById("register-department");
+    const facultyId = document.getElementById("register-faculty-id");
+
+    function updateFacultyFields() {
+        const isFaculty = roleSelect.value === "faculty";
+
+        facultyFields.hidden = !isFaculty;
+        department.required = isFaculty;
+        facultyId.required = isFaculty;
+    }
+
+    roleSelect.addEventListener("change", updateFacultyFields);
+    updateFacultyFields();
+});
+</script>
+{% endblock %}

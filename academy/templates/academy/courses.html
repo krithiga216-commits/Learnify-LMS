@@ -1,0 +1,499 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Explore Courses | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/courses.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="courses-page">
+
+    <!-- HERO SECTION -->
+    <section class="cr-hero">
+        <div class="cr-orb cr-orb-one"></div>
+        <div class="cr-orb cr-orb-two"></div>
+
+        <div class="cr-container cr-hero-grid">
+
+            <div class="cr-hero-copy">
+                <span class="cr-eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    EXPLORE. LEARN. GROW.
+                </span>
+
+                <h1>
+                    Discover Courses.
+                    <span>Build Your</span>
+                    <span class="cr-gradient-text">Future.</span>
+                </h1>
+
+                <p>
+                    Explore practical courses, learn valuable skills
+                    and discover new opportunities. Your next learning
+                    journey begins with LEARNIFY.
+                </p>
+
+                <div class="cr-hero-buttons">
+                    <a href="#course-library" class="cr-button cr-button-primary">
+                        Explore Courses
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'about' %}" class="cr-button cr-button-secondary">
+                        About LEARNIFY
+                    </a>
+                </div>
+
+                <div class="cr-hero-points">
+                    <span><i class="fa-solid fa-circle-check"></i> 100% Free</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Learn at Your Pace</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Skill Focused</span>
+                </div>
+            </div>
+
+            <!-- CSS COURSE ILLUSTRATION -->
+            <div class="cr-hero-art">
+
+                <div class="cr-art-glow"></div>
+
+                <div class="cr-learning-window">
+
+                    <div class="cr-window-top">
+                        <div class="cr-window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span>YOUR COURSE LIBRARY</span>
+                    </div>
+
+                    <div class="cr-window-body">
+
+                        <div class="cr-window-sidebar">
+                            <div class="cr-sidebar-logo">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span class="active"></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="cr-window-main">
+
+                            <div class="cr-window-heading">
+                                <small>WELCOME TO YOUR NEXT CHAPTER</small>
+                                <h3>Find what<br>inspires you.</h3>
+                            </div>
+
+                            <div class="cr-window-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search your next course...</span>
+                            </div>
+
+                            <div class="cr-window-label">
+                                POPULAR LEARNING PATHS
+                            </div>
+
+                            <div class="cr-visual-courses">
+
+                                <div class="cr-visual-course purple">
+                                    <i class="fa-brands fa-python"></i>
+                                    <div>
+                                        <strong>Python</strong>
+                                        <small>Programming</small>
+                                    </div>
+                                </div>
+
+                                <div class="cr-visual-course blue">
+                                    <i class="fa-solid fa-code"></i>
+                                    <div>
+                                        <strong>Web Design</strong>
+                                        <small>Development</small>
+                                    </div>
+                                </div>
+
+                                <div class="cr-visual-course cyan">
+                                    <i class="fa-solid fa-database"></i>
+                                    <div>
+                                        <strong>Database</strong>
+                                        <small>Technology</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cr-floating-card cr-floating-top">
+                    <span class="cr-floating-icon purple">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <div>
+                        <strong>Explore More</strong>
+                        <small>Find your interests</small>
+                    </div>
+                </div>
+
+                <div class="cr-floating-card cr-floating-bottom">
+                    <span class="cr-floating-icon cyan">
+                        <i class="fa-solid fa-award"></i>
+                    </span>
+                    <div>
+                        <strong>Keep Growing</strong>
+                        <small>One skill at a time</small>
+                    </div>
+                </div>
+
+                <span class="cr-sparkle cr-sparkle-one">✦</span>
+                <span class="cr-sparkle cr-sparkle-two">✧</span>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TRUST STRIP -->
+    <section class="cr-trust-strip">
+        <div class="cr-container cr-trust-content">
+
+            <span class="cr-trust-heading">LEARN YOUR WAY</span>
+
+            <span>
+                <i class="fa-solid fa-circle-play"></i>
+                Video Lessons
+            </span>
+
+            <span>
+                <i class="fa-solid fa-file-pdf"></i>
+                Study Materials
+            </span>
+
+            <span>
+                <i class="fa-solid fa-code"></i>
+                Practical Learning
+            </span>
+
+            <span>
+                <i class="fa-solid fa-certificate"></i>
+                Certificates
+            </span>
+
+        </div>
+    </section>
+
+
+    <!-- COURSE LIBRARY -->
+    <section class="cr-section cr-library-section" id="course-library">
+
+        <div class="cr-container">
+
+            <div class="cr-section-heading">
+                <span class="cr-section-label">OUR LEARNING LIBRARY</span>
+
+                <h2>
+                    Find Your Next
+                    <span>Learning Adventure.</span>
+                </h2>
+
+                <p>
+                    Choose from a growing collection of courses
+                    and start building skills that matter.
+                </p>
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="cr-search-area">
+
+                <div class="cr-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="courseSearch"
+                        placeholder="Search courses, skills or topics..."
+                        aria-label="Search courses"
+                    >
+
+                    <button type="button" id="searchButton">
+                        Search
+                    </button>
+                </div>
+
+                <div class="cr-course-count">
+                    <span class="cr-count-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+
+                    <div>
+                        <strong>{{ courses|length }}</strong>
+                        <small>Available courses</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+            <div class="cr-filter-area">
+
+                <span class="cr-filter-heading">
+                    <i class="fa-solid fa-sliders"></i>
+                    Explore by category
+                </span>
+
+                <div class="cr-filter-row" id="courseFilters">
+
+                    <button type="button"
+                            class="cr-filter-btn filter-btn active"
+                            data-filter="all">
+                        All Courses
+                    </button>
+
+                    <button type="button"
+                            class="cr-filter-btn filter-btn"
+                            data-filter="programming">
+                        <i class="fa-solid fa-code"></i>
+                        Programming
+                    </button>
+
+                    <button type="button"
+                            class="cr-filter-btn filter-btn"
+                            data-filter="web development">
+                        <i class="fa-solid fa-globe"></i>
+                        Web Development
+                    </button>
+
+                    <button type="button"
+                            class="cr-filter-btn filter-btn"
+                            data-filter="database">
+                        <i class="fa-solid fa-database"></i>
+                        Database
+                    </button>
+
+                    <button type="button"
+                            class="cr-filter-btn filter-btn"
+                            data-filter="design">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                        Design
+                    </button>
+
+                    <button type="button"
+                            class="cr-filter-btn filter-btn"
+                            data-filter="technology">
+                        <i class="fa-solid fa-microchip"></i>
+                        Technology
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- COURSE GRID -->
+            <div class="cr-course-grid courses-grid" id="coursesGrid">
+
+                {% for course in courses %}
+
+                <article class="cr-course-card course-card"
+                         data-category="{{ course.category|lower }}"
+                         data-title="{{ course.title|lower }}"
+                         data-description="{{ course.short_description|lower }}">
+
+                    <div class="cr-course-image">
+
+                        {% if course.thumbnail %}
+                            <img src="{{ course.thumbnail.url }}"
+                                 alt="{{ course.title }}">
+                        {% else %}
+                            <div class="cr-image-placeholder">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                        {% endif %}
+
+                        <span class="cr-free-badge">
+                            <i class="fa-solid fa-gift"></i>
+                            FREE
+                        </span>
+
+                    </div>
+
+                    <div class="cr-course-content">
+
+                        <span class="cr-course-category">
+                            {{ course.category }}
+                        </span>
+
+                        <h3>{{ course.title }}</h3>
+
+                        <p>
+                            {{ course.short_description|truncatewords:18 }}
+                        </p>
+
+                        <div class="cr-course-meta">
+                            <span>
+                                <i class="fa-solid fa-book"></i>
+                                Learning Course
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Free Access
+                            </span>
+                        </div>
+
+                        <a href="{% url 'course_details' course.slug %}"
+                           class="cr-course-link">
+                            View Course
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <div class="cr-empty-state">
+                    <div class="cr-empty-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>Something exciting is coming!</h3>
+
+                    <p>
+                        Courses are being prepared.
+                        Check back soon for new learning opportunities.
+                    </p>
+                </div>
+
+                {% endfor %}
+
+
+                <!-- SEARCH EMPTY STATE -->
+                <div class="cr-empty-state search-empty"
+                     id="searchEmpty"
+                     hidden>
+
+                    <div class="cr-empty-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>No matching courses found</h3>
+
+                    <p>
+                        Try another search term or choose a different category.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LEARNING JOURNEY -->
+    <section class="cr-section cr-journey-section">
+
+        <div class="cr-container">
+
+            <div class="cr-section-heading">
+                <span class="cr-section-label">YOUR NEXT CHAPTER</span>
+
+                <h2>
+                    Learn Something.
+                    <span>Achieve Something.</span>
+                </h2>
+
+                <p>
+                    A simple learning experience designed to help
+                    you take the next step with confidence.
+                </p>
+            </div>
+
+            <div class="cr-journey-grid">
+
+                <article class="cr-journey-card">
+                    <span class="cr-journey-number">01</span>
+                    <div class="cr-journey-icon purple">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3>Discover</h3>
+                    <p>Explore subjects and find courses that interest you.</p>
+                </article>
+
+                <article class="cr-journey-card">
+                    <span class="cr-journey-number">02</span>
+                    <div class="cr-journey-icon blue">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3>Learn</h3>
+                    <p>Follow lessons and make use of study materials.</p>
+                </article>
+
+                <article class="cr-journey-card">
+                    <span class="cr-journey-number">03</span>
+                    <div class="cr-journey-icon cyan">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3>Practice</h3>
+                    <p>Test your knowledge through learning activities.</p>
+                </article>
+
+                <article class="cr-journey-card">
+                    <span class="cr-journey-number">04</span>
+                    <div class="cr-journey-icon pink">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3>Grow</h3>
+                    <p>Build your skills and celebrate your progress.</p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="cr-final-cta">
+
+        <div class="cr-cta-decoration cr-cta-decoration-one"></div>
+        <div class="cr-cta-decoration cr-cta-decoration-two"></div>
+
+        <div class="cr-container cr-cta-content">
+
+            <span class="cr-cta-label">YOUR FUTURE STARTS WITH ONE STEP</span>
+
+            <h2>
+                Start Learning Today.<br>
+                <span>Make Tomorrow Brighter.</span>
+            </h2>
+
+            <p>
+                Discover your potential with LEARNIFY.
+                Your next opportunity is just one course away.
+            </p>
+
+            <a href="{% url 'register' %}" class="cr-button cr-cta-button">
+                Join LEARNIFY
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'academy/js/courses.js' %}"></script>
+{% endblock %}

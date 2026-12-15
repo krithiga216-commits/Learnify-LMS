@@ -1,0 +1,164 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Login | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-background-orb auth-orb-one"></div>
+    <div class="auth-background-orb auth-orb-two"></div>
+
+    <div class="auth-container">
+
+        <div class="auth-intro">
+            <span class="auth-eyebrow">
+                <i class="fa-solid fa-sparkles"></i>
+                WELCOME BACK
+            </span>
+
+            <h1>Great to see<br>you <span>again.</span></h1>
+
+            <p>
+                Continue your learning journey with LEARNIFY.
+                Sign in to explore lessons, build skills and achieve more.
+            </p>
+
+            <div class="auth-benefit-list">
+                <div>
+                    <span class="auth-benefit-icon purple">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    <div>
+                        <strong>Your learning space</strong>
+                        <small>Pick up right where you left off.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="auth-benefit-icon blue">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+                    <div>
+                        <strong>Track your progress</strong>
+                        <small>Keep moving towards your goals.</small>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="auth-benefit-icon cyan">
+                        <i class="fa-solid fa-award"></i>
+                    </span>
+                    <div>
+                        <strong>Celebrate achievements</strong>
+                        <small>Make every learning milestone count.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-side-note">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Every expert was once a beginner.</span>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-card-heading">
+                <div class="auth-brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="auth-card-label">YOUR ACCOUNT</span>
+                <h2>Sign in to LEARNIFY</h2>
+                <p>Enter your details to continue learning.</p>
+            </div>
+
+            {% if messages %}
+                <div class="auth-messages">
+                    {% for message in messages %}
+                        <div class="auth-message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="auth-message error">
+                    Please check your details and try again.
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}" class="auth-form">
+                {% csrf_token %}
+
+                <div class="auth-field">
+                    <label for="login-role">I am signing in as</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-solid fa-user-tag"></i>
+                        <select name="role" id="login-role" required>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="login-email">Email address</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <div class="auth-label-row">
+                        <label for="login-password">Password</label>
+                        <a href="{% url 'forgot_password' %}">Forgot password?</a>
+                    </div>
+                    <div class="auth-input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password"
+                            id="login-password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign In
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>NEW TO LEARNIFY?</span></div>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create an account</a>
+            </p>
+
+            <div class="auth-security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Your account is protected with secure authentication.
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

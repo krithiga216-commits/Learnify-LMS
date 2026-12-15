@@ -1,0 +1,351 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Create Certificate | Learnify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/create_certificate.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div
+    class="cert-page"
+    id="certificatePage"
+    data-students-url="{% url 'faculty_course_students' %}"
+>
+
+    <!-- Page Header -->
+    <section class="cert-hero">
+        <div class="hero-content">
+            <span class="hero-tag">LEARNIFY • FACULTY PORTAL</span>
+
+            <h1>Create Student Certificates</h1>
+
+            <p>
+                Recognize student achievements and celebrate their
+                learning journey with a Learnify certificate.
+            </p>
+
+            <div class="hero-points">
+                <span>✓ Course completion</span>
+                <span>✓ Assessment verification</span>
+                <span>✓ Official certificate</span>
+            </div>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="hero-circle circle-one"></div>
+            <div class="hero-circle circle-two"></div>
+
+            <div class="hero-award">
+                <span class="award-icon">🏆</span>
+                <span class="award-caption">Achievement</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Main Content -->
+    <main class="cert-container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">CERTIFICATE MANAGEMENT</span>
+                <h2>Issue a Certificate</h2>
+                <p>Select a course and verify the student's eligibility.</p>
+            </div>
+
+            <div class="secure-label">
+                <span class="secure-dot"></span>
+                Verified issuance
+            </div>
+        </div>
+
+
+        <div class="cert-layout">
+
+            <!-- Form Card -->
+            <section class="cert-form-card">
+
+                <div class="card-heading">
+                    <div class="heading-icon">✦</div>
+
+                    <div>
+                        <h3>Certificate Details</h3>
+                        <p>Complete the following steps.</p>
+                    </div>
+                </div>
+
+
+                <form
+                    id="certificateForm"
+                    method="POST"
+                    action="{% url 'faculty_create_certificate' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <!-- Course -->
+                    <div class="form-group">
+                        <label for="course">
+                            Select Course
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            name="course"
+                            id="course"
+                            class="form-control"
+                            required
+                        >
+                            <option value="">Choose a course</option>
+
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">
+                                    {{ course.title }}
+                                </option>
+                            {% empty %}
+                                <option value="" disabled>
+                                    No courses available
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <small class="field-hint">
+                            Select the course for which you want to
+                            issue a certificate.
+                        </small>
+                    </div>
+
+
+                    <!-- Student -->
+                    <div class="form-group">
+                        <label for="student">
+                            Select Student
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            name="student"
+                            id="student"
+                            class="form-control"
+                            required
+                            disabled
+                        >
+                            <option value="">
+                                Select a course first
+                            </option>
+                        </select>
+
+                        <small class="field-hint" id="studentHint">
+                            Students enrolled in the selected course
+                            will appear here.
+                        </small>
+                    </div>
+
+
+                    <!-- Loading -->
+                    <div class="loading-message" id="loadingMessage" hidden>
+                        <span class="loader"></span>
+                        Loading enrolled students...
+                    </div>
+
+
+                    <!-- Student Eligibility -->
+                    <div class="student-status" id="studentStatus" hidden>
+
+                        <div class="status-top">
+                            <div class="student-avatar" id="statusAvatar">
+                                ST
+                            </div>
+
+                            <div class="student-information">
+                                <h4 id="statusStudentName">Student Name</h4>
+                                <p id="statusStudentEmail">student@email.com</p>
+                            </div>
+
+                            <span class="status-pill" id="statusPill">
+                                Checking
+                            </span>
+                        </div>
+
+                        <div class="status-message" id="statusMessage">
+                            Select a student to check eligibility.
+                        </div>
+
+                        <div class="eligibility-list" id="eligibilityReasons"></div>
+
+                    </div>
+
+
+                    <!-- Error Message -->
+                    <div class="error-message" id="errorMessage" hidden></div>
+
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="issue-button"
+                        id="issueButton"
+                        disabled
+                    >
+                        <span>Issue Certificate</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p class="form-footer">
+                        Certificates can only be issued after the
+                        required course activities are completed.
+                    </p>
+
+                </form>
+            </section>
+
+
+            <!-- Preview Card -->
+            <section class="cert-preview-card">
+
+                <div class="preview-heading">
+                    <div>
+                        <span class="section-label">LIVE PREVIEW</span>
+                        <h3>Certificate Design</h3>
+                    </div>
+
+                    <span class="preview-indicator">
+                        <span></span> Preview
+                    </span>
+                </div>
+
+
+                <div class="certificate-paper">
+
+                    <div class="paper-top-line"></div>
+
+                    <div class="paper-content">
+
+                        <div class="paper-brand">
+                            <span class="paper-brand-icon">✦</span>
+                            LEARNIFY
+                        </div>
+
+                        <div class="paper-divider"></div>
+
+                        <p class="paper-small-title">
+                            CERTIFICATE OF COMPLETION
+                        </p>
+
+                        <h2>Certificate</h2>
+
+                        <p class="paper-presented">
+                            This certificate is proudly presented to
+                        </p>
+
+                        <h3 id="previewStudent">
+                            Student Name
+                        </h3>
+
+                        <div class="paper-name-line"></div>
+
+                        <p class="paper-description">
+                            For successfully completing the learning
+                            requirements of
+                        </p>
+
+                        <h4 id="previewCourse">
+                            Course Name
+                        </h4>
+
+                        <div class="paper-seal">
+                            <span>★</span>
+                            <small>ACHIEVEMENT</small>
+                        </div>
+
+                        <div class="paper-footer">
+                            <div>
+                                <div class="signature-line"></div>
+                                <span>Authorized Signature</span>
+                            </div>
+
+                            <div class="paper-date">
+                                <div class="signature-line"></div>
+                                <span>Issue Date</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="paper-bottom-line"></div>
+
+                </div>
+
+
+                <div class="preview-note">
+                    <span class="note-icon">ⓘ</span>
+
+                    <p>
+                        This is a design preview. The official certificate
+                        will be generated after successful issuance.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Requirements -->
+        <section class="requirements-section">
+
+            <div class="requirements-heading">
+                <div>
+                    <span class="section-label">ELIGIBILITY GUIDELINES</span>
+                    <h3>Before issuing a certificate</h3>
+                </div>
+            </div>
+
+
+            <div class="requirements-grid">
+
+                <div class="requirement-card">
+                    <div class="requirement-icon purple">✓</div>
+                    <div>
+                        <h4>Course Lessons</h4>
+                        <p>All course lessons must be completed.</p>
+                    </div>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon cyan">✎</div>
+                    <div>
+                        <h4>Quizzes</h4>
+                        <p>All quizzes associated with the course must be attempted.</p>
+                    </div>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon pink">&lt;/&gt;</div>
+                    <div>
+                        <h4>Coding Assessments</h4>
+                        <p>Required coding submissions must be accepted.</p>
+                    </div>
+                </div>
+
+                <div class="requirement-card">
+                    <div class="requirement-icon gold">★</div>
+                    <div>
+                        <h4>Faculty Verification</h4>
+                        <p>Only authorized faculty or administrators can issue certificates.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="{% static 'academy/js/create_certificate.js' %}" defer></script>
+
+{% endblock %}

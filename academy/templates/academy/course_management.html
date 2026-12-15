@@ -1,0 +1,138 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Course Management | LEARNIFY{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="management-page">
+    <div class="container">
+
+        <div class="management-heading">
+            <div>
+                <span class="eyebrow">FACULTY WORKSPACE</span>
+                <h1>Course Management</h1>
+                <p>Manage courses, lessons, materials and assessments.</p>
+            </div>
+
+            <a href="{% url 'add_course' %}" class="btn btn-primary">
+                <i class="fa-solid fa-plus"></i> Add Course
+            </a>
+        </div>
+
+        <div class="management-table-wrapper">
+
+            <div class="management-table-heading">
+                <h2>Your Courses</h2>
+                <span>{{ courses|length }} courses</span>
+            </div>
+
+            <div class="table-scroll">
+                <table class="management-table">
+
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Manage</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for course in courses %}
+
+                        <tr>
+                            <td>
+                                <div class="table-course">
+
+                                    {% if course.thumbnail %}
+                                        <img src="{{ course.thumbnail.url }}" alt="">
+                                    {% else %}
+                                        <span class="table-course-icon">
+                                            <i class="fa-solid fa-book"></i>
+                                        </span>
+                                    {% endif %}
+
+                                    <strong>{{ course.title }}</strong>
+
+                                </div>
+                            </td>
+
+                            <td>{{ course.category }}</td>
+
+                            <td>
+                                {% if course.is_published %}
+                                    <span class="status-published">Published</span>
+                                {% else %}
+                                    <span class="status-draft">Draft</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ course.created_at|date:"d M Y" }}</td>
+
+                            <td>
+                                <div class="management-actions">
+
+                                    <!-- Add Lesson -->
+                                    <a href="{% url 'add_lesson' course.slug %}"
+                                       title="Add lesson">
+                                        <i class="fa-solid fa-video"></i>
+                                    </a>
+
+                                    <!-- Add Study Material -->
+                                    <a href="{% url 'add_material' course.slug %}"
+                                       title="Add study material">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </a>
+
+                                    <!-- Add Quiz -->
+                                    <a href="{% url 'add_quiz' course.slug %}"
+                                       title="Add quiz">
+                                        <i class="fa-solid fa-clipboard-check"></i>
+                                    </a>
+
+                                    <!-- Add Coding Assessment -->
+                                    <a href="{% url 'add_coding_assessment' course.slug %}"
+                                       title="Add coding assessment">
+                                        <i class="fa-solid fa-code"></i>
+                                    </a>
+
+                                    <!-- View Course -->
+                                    <a href="{% url 'course_details' course.slug %}"
+                                       title="View course">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="table-empty">
+                                No courses found. Create your first course!
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

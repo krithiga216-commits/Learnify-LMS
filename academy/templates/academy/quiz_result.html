@@ -1,0 +1,294 @@
+
+{% extends 'academy/base.html' %}
+{% load static %}
+
+{% block title %}Quiz Results | Learnify{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'academy/css/quiz_result.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="result-page">
+    <div class="result-container">
+
+        {% widthratio correct_count total_questions|default:1 100 as percentage %}
+
+        <!-- RESULT HERO -->
+        <section class="result-hero">
+
+            <div class="result-award-icon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+
+            <span class="result-label">QUIZ COMPLETED</span>
+
+            {% if total_questions > 0 and correct_count == total_questions %}
+                <h1>Perfect Score!</h1>
+                <p>Excellent work! You answered every question correctly.</p>
+            {% elif correct_count > 0 %}
+                <h1>Well Done!</h1>
+                <p>Your effort matters. Keep practising and improving.</p>
+            {% else %}
+                <h1>Keep Learning!</h1>
+                <p>Every attempt helps you learn something new. Try again!</p>
+            {% endif %}
+
+            <h2 class="quiz-result-title">{{ quiz.title }}</h2>
+
+            <div class="score-circle">
+                <div class="score-circle-inner">
+                    <strong>
+                        {% if total_questions > 0 %}
+                            {{ percentage }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </strong>
+                    <span>Overall Score</span>
+                </div>
+            </div>
+
+            <div class="score-summary">
+                {{ correct_count }} correct out of {{ total_questions }} questions
+            </div>
+
+        </section>
+
+        <!-- SCORE STATISTICS -->
+        <section class="result-stats">
+
+            <div class="result-stat-card">
+                <div class="stat-icon stat-correct">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <strong>{{ correct_count }}</strong>
+                    <span>Correct Answers</span>
+                </div>
+            </div>
+
+            <div class="result-stat-card">
+                <div class="stat-icon stat-wrong">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+                <div>
+                    <strong>{{ wrong_count }}</strong>
+                    <span>Wrong Answers</span>
+                </div>
+            </div>
+
+            <div class="result-stat-card">
+                <div class="stat-icon stat-total">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+                <div>
+                    <strong>{{ total_questions }}</strong>
+                    <span>Total Questions</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FEEDBACK -->
+        <section class="result-feedback">
+
+            <div class="feedback-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div>
+                <h2>Your Learning Feedback</h2>
+
+                {% if total_questions > 0 and correct_count == total_questions %}
+                    <p>Outstanding! You have demonstrated excellent understanding of this topic.</p>
+                {% elif correct_count > 0 %}
+                    <p>Good effort! Review the incorrect answers below to strengthen your understanding.</p>
+                {% else %}
+                    <p>Don't give up. Review the course lessons and attempt the quiz again when you're ready.</p>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <!-- ANSWER REVIEW -->
+        <section class="answer-review">
+
+            <div class="review-heading">
+                <div>
+                    <span class="section-label">DETAILED PERFORMANCE</span>
+                    <h2>Review Your Answers</h2>
+                    <p>Check your selected answers against the correct answers.</p>
+                </div>
+                <span class="question-count">
+                    {{ total_questions }} Questions
+                </span>
+            </div>
+
+            {% for item in answer_results %}
+
+                <article class="review-card">
+
+                    <div class="review-card-header">
+                        <span class="question-number">
+                            QUESTION {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        {% if item.is_correct %}
+                            <span class="answer-badge answer-correct">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Correct
+                            </span>
+                        {% else %}
+                            <span class="answer-badge answer-wrong">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                Incorrect
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ item.question.question_text }}</h3>
+
+                    <div class="review-options">
+
+                        <!-- OPTION A -->
+                        <div class="review-option
+                            {% if item.selected == 'A' %}student-selected{% endif %}
+                            {% if item.question.correct_option == 'A' %}correct-answer{% endif %}">
+
+                            <span class="option-letter">A</span>
+                            <span class="option-text">{{ item.question.option_a }}</span>
+
+                            {% if item.question.correct_option == 'A' %}
+                                <span class="option-indicator">
+                                    <i class="fa-solid fa-check"></i> Correct answer
+                                </span>
+                            {% elif item.selected == 'A' %}
+                                <span class="option-indicator wrong-indicator">
+                                    Your answer
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- OPTION B -->
+                        <div class="review-option
+                            {% if item.selected == 'B' %}student-selected{% endif %}
+                            {% if item.question.correct_option == 'B' %}correct-answer{% endif %}">
+
+                            <span class="option-letter">B</span>
+                            <span class="option-text">{{ item.question.option_b }}</span>
+
+                            {% if item.question.correct_option == 'B' %}
+                                <span class="option-indicator">
+                                    <i class="fa-solid fa-check"></i> Correct answer
+                                </span>
+                            {% elif item.selected == 'B' %}
+                                <span class="option-indicator wrong-indicator">
+                                    Your answer
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- OPTION C -->
+                        <div class="review-option
+                            {% if item.selected == 'C' %}student-selected{% endif %}
+                            {% if item.question.correct_option == 'C' %}correct-answer{% endif %}">
+
+                            <span class="option-letter">C</span>
+                            <span class="option-text">{{ item.question.option_c }}</span>
+
+                            {% if item.question.correct_option == 'C' %}
+                                <span class="option-indicator">
+                                    <i class="fa-solid fa-check"></i> Correct answer
+                                </span>
+                            {% elif item.selected == 'C' %}
+                                <span class="option-indicator wrong-indicator">
+                                    Your answer
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- OPTION D -->
+                        <div class="review-option
+                            {% if item.selected == 'D' %}student-selected{% endif %}
+                            {% if item.question.correct_option == 'D' %}correct-answer{% endif %}">
+
+                            <span class="option-letter">D</span>
+                            <span class="option-text">{{ item.question.option_d }}</span>
+
+                            {% if item.question.correct_option == 'D' %}
+                                <span class="option-indicator">
+                                    <i class="fa-solid fa-check"></i> Correct answer
+                                </span>
+                            {% elif item.selected == 'D' %}
+                                <span class="option-indicator wrong-indicator">
+                                    Your answer
+                                </span>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                    {% if not item.is_correct %}
+                        <div class="correct-answer-message">
+                            <i class="fa-solid fa-lightbulb"></i>
+
+                            {% if item.selected %}
+                                Your answer was incorrect.
+                            {% else %}
+                                You did not answer this question.
+                            {% endif %}
+
+                            The correct answer is
+                            <strong>
+                                {{ item.question.correct_option }} -
+                                {% if item.question.correct_option == 'A' %}
+                                    {{ item.question.option_a }}
+                                {% elif item.question.correct_option == 'B' %}
+                                    {{ item.question.option_b }}
+                                {% elif item.question.correct_option == 'C' %}
+                                    {{ item.question.option_c }}
+                                {% elif item.question.correct_option == 'D' %}
+                                    {{ item.question.option_d }}
+                                {% endif %}
+                            </strong>.
+                        </div>
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="review-empty">
+                    No questions are available for review.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- NAVIGATION -->
+        <section class="result-actions">
+
+            <a href="{% url 'course_learning' quiz.course.slug %}" class="result-btn primary-btn">
+                <i class="fa-solid fa-book-open"></i>
+                Continue Learning
+            </a>
+
+            <a href="{% url 'student_dashboard' %}" class="result-btn secondary-btn">
+                <i class="fa-solid fa-gauge-high"></i>
+                My Dashboard
+            </a>
+
+            <a href="{% url 'courses' %}" class="result-btn outline-btn">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Explore Courses
+            </a>
+
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}
