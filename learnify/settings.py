@@ -1,5 +1,5 @@
-import os
 from pathlib import Path
+import os
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -10,8 +10,9 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
-    "localhost",
     "127.0.0.1",
+    "localhost",
+    ".vercel.app",
 ]
 
 INSTALLED_APPS = [
@@ -58,14 +59,20 @@ WSGI_APPLICATION = "learnify.wsgi.application"
 
 # MYSQL DATABASE
 
+
 DATABASES = {
-   "default": {
+    "default": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.environ["DB_NAME"],
         "USER": os.environ["DB_USER"],
         "PASSWORD": os.environ["DB_PASSWORD"],
-        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
-        "PORT": os.getenv("DB_PORT", "3306"),
+        "HOST": os.environ["DB_HOST"],
+        "PORT": os.environ.get("DB_PORT", "4000"),
+        "OPTIONS": {
+            "ssl_ca": str(BASE_DIR / "isrgrootx1.pem"),
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True,
+        },
     }
 }
 
@@ -130,14 +137,19 @@ LOGOUT_REDIRECT_URL = "/"
 # LEARNIFY - GMAIL SMTP CONFIGURATION
 # =========================================
 
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 465
+
+EMAIL_USE_SSL = True
+EMAIL_USE_TLS = False
+
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_TIMEOUT = 30
 
 # DEFAULT PRIMARY KEY
 
