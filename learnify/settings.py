@@ -2,11 +2,15 @@ from pathlib import Path
 import os
 from dotenv import load_dotenv
 
+# Base directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load environment variables from .env
 load_dotenv(BASE_DIR / ".env")
 
+# Security settings
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
@@ -29,6 +33,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -36,7 +41,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-
 
 ROOT_URLCONF = "learnify.urls"
 
@@ -60,6 +64,8 @@ WSGI_APPLICATION = "learnify.wsgi.application"
 # MYSQL DATABASE
 
 
+
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -75,6 +81,7 @@ DATABASES = {
         },
     }
 }
+
 
 
 # CUSTOM USER MODEL
@@ -111,11 +118,22 @@ USE_TZ = True
 # STATIC FILES
 
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
     BASE_DIR / "academy" / "static",
 ]
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
@@ -137,7 +155,12 @@ LOGOUT_REDIRECT_URL = "/"
 # LEARNIFY - GMAIL SMTP CONFIGURATION
 # =========================================
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+# =========================================
+# LEARNIFY - GMAIL EMAIL CONFIGURATION
+# =========================================
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 465
@@ -149,6 +172,7 @@ EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
 EMAIL_TIMEOUT = 30
 
 # DEFAULT PRIMARY KEY
